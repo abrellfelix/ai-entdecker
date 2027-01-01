@@ -299,6 +299,7 @@ export default function LearningPathsView({
                     onToggle={onToggleTask}
                     onUpdateNote={onUpdateNote}
                     onAskAI={onAskAI}
+                    onDeepDive={onDeepDive}
                     onDeleteCustom={onDeleteCustomTask}
                     onToast={onToast}
                   />

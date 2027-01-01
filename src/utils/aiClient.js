@@ -44,6 +44,64 @@ export const AI_PROVIDERS = {
 const SYSTEM_INSTRUCTION =
   'Du bist der freundliche, geduldige Lern-Coach der App „AI-Entdecker“. Antworte immer auf klarem, verständlichem Deutsch – ohne unnötiges Fachchinesisch. Gib konkrete, alltagstaugliche Tipps rund um Google AI, Gemini, Gemini Notebook (früher NotebookLM), Google Flow, Nano Banana 3, Google Workspace und Google Antigravity. Erinner die Nutzer bei Bedarf kurz an Datenschutz und 0-€-Kostensicherheit.';
 
+export function stripMarkdown(text) {
+  return String(text || '')
+    .replace(/\*\*([\s\S]*?)\*\*/g, '$1')
+    .replace(/__([\s\S]*?)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^\s*[-*•]\s+/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function safeHttpsUrl(rawUrl, fallback = 'https://gemini.google.com/app') {
+  const cleaned = String(rawUrl || '').trim();
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  return fallback;
+}
+
+function normalizeBackground(rawBg) {
+  if (!rawBg || typeof rawBg !== 'object') return null;
+  const whyItMatters = stripMarkdown(rawBg.whyItMatters || '');
+  if (!whyItMatters) return null;
+  return {
+    whyItMatters,
+    proTip: stripMarkdown(rawBg.proTip || ''),
+    goodToKnow: stripMarkdown(rawBg.goodToKnow || '')
+  };
+}
+
+function normalizeExerciseObject(parsed, fallbackTitle = 'Eigene KI-Übung') {
+  const title = stripMarkdown(parsed?.title || fallbackTitle).slice(0, 120);
+  const summary = stripMarkdown(parsed?.summary || parsed?.summaryDe || parsed?.description || '');
+  const rawSteps = Array.isArray(parsed?.steps)
+    ? parsed.steps.map((s) => stripMarkdown(s)).filter(Boolean).slice(0, 6)
+    : [];
+  const steps =
+    rawSteps.length > 0
+      ? rawSteps
+      : [
+          'Öffne das passende Google-Tool über den Button unten.',
+          'Kopiere den Beispiel-Prompt und passe ihn kurz an dein eigenes Thema an.',
+          'Prüfe das Ergebnis und verfeinere es im Gespräch mit einer kurzen Rückfrage.'
+        ];
+  const durationRaw = Number(parsed?.durationMin);
+  const durationMin = durationRaw > 0 ? Math.min(Math.round(durationRaw), 60) : 10;
+  const background = normalizeBackground(parsed?.background);
+
+  return {
+    title: title || fallbackTitle,
+    durationMin,
+    tier: parsed?.tier === 'pro' ? 'pro' : 'free',
+    toolName: stripMarkdown(parsed?.toolName || 'Gemini App').slice(0, 60) || 'Gemini App',
+    toolUrl: safeHttpsUrl(parsed?.toolUrl),
+    summary,
+    steps,
+    examplePrompt: String(parsed?.examplePrompt || '').trim(),
+    ...(background ? { background } : {})
+  };
+}
+
 function extractJsonArray(rawText) {
   const cleaned = String(rawText || '').trim();
   const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -74,7 +132,12 @@ function extractJsonObject(rawText) {
   }
 }
 
-async function callProvider(apiConfig, messages, systemPrompt = SYSTEM_INSTRUCTION) {
+async function callProvider(
+  apiConfig,
+  messages,
+  systemPrompt = SYSTEM_INSTRUCTION,
+  { jsonMode = false } = {}
+) {
   const providerId = apiConfig?.provider || 'gemini';
   const apiKey = String(apiConfig?.apiKey || '').trim();
   const providerInfo = AI_PROVIDERS[providerId] || AI_PROVIDERS.gemini;
@@ -93,6 +156,13 @@ async function callProvider(apiConfig, messages, systemPrompt = SYSTEM_INSTRUCTI
       parts: [{ text: String(m.content || '') }]
     }));
 
+    const generationConfig = {
+      temperature: jsonMode ? 0.45 : 0.7
+    };
+    if (jsonMode) {
+      generationConfig.responseMimeType = 'application/json';
+    }
+
     const res = await fetch(url, {
       method: 'POST',
       headers: {
@@ -104,9 +174,7 @@ async function callProvider(apiConfig, messages, systemPrompt = SYSTEM_INSTRUCTI
           parts: [{ text: systemPrompt }]
         },
         contents,
-        generationConfig: {
-          temperature: 0.7
-        }
+        generationConfig
       })
     });
 
@@ -154,7 +222,7 @@ async function callProvider(apiConfig, messages, systemPrompt = SYSTEM_INSTRUCTI
     headers,
     body: JSON.stringify({
       model,
-      temperature: 0.7,
+      temperature: jsonMode ? 0.45 : 0.7,
       messages: [
         { role: 'system', content: systemPrompt },
         ...messages.map((m) => ({
@@ -199,72 +267,145 @@ export async function askAICoach(apiConfig, conversationMessages) {
   return callProvider(apiConfig, conversationMessages);
 }
 
+export async function generateExerciseFromIdea(apiConfig, ideaText, contextText = '') {
+  const cleanIdea = String(ideaText || '').trim();
+  const cleanContext = String(contextText || '').trim();
+  if (!cleanIdea && !cleanContext) {
+    throw new Error('Bitte beschreibe kurz deine Idee für die Übung.');
+  }
+
+  const prompt = [
+    'Erstelle eine vollwertige, sofort umsetzbare 10-Minuten-Lernübung auf verständlichem Deutsch für die App „AI-Entdecker“ (ohne Markdown-Sternchen wie ** in den JSON-Strings).',
+    cleanIdea ? `Idee / Frage des Nutzers: "${cleanIdea}"` : '',
+    cleanContext ? `Hilfreicher Kontext aus dem vorherigen KI-Chat:\n"""\n${cleanContext.slice(0, 1800)}\n"""` : '',
+    '',
+    'Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt in exakt diesem Schema:',
+    '{',
+    '  "title": "Prägnanter Übungstitel ohne Markdown",',
+    '  "durationMin": 10,',
+    '  "tier": "free",',
+    '  "toolName": "Gemini Canvas",',
+    '  "toolUrl": "https://gemini.google.com/app",',
+    '  "summary": "1-2 klare Sätze, was man in dieser Übung konkret lernt und ausprobiert.",',
+    '  "steps": [',
+    '    "Konkreter Schritt 1 ...",',
+    '    "Konkreter Schritt 2 ...",',
+    '    "Konkreter Schritt 3 ..."',
+    '  ],',
+    '  "examplePrompt": "Ein fertiger, sofort kopierbarer deutscher Beispiel-Prompt zum Ausprobieren.",',
+    '  "background": {',
+    '    "whyItMatters": "2-3 verständliche Sätze, was dahintersteckt und warum das im Alltag hilft.",',
+    '    "proTip": "1-2 konkrete Praxis-Kniffe.",',
+    '    "goodToKnow": "1 kurzer Zusatzhinweis (z. B. Datenschutz, Grenzen oder Abgrenzung)."',
+    '  }',
+    '}',
+    'Nutze für tier "free" wenn im kostenlosen Gemini/Notebook probierbar, sonst "pro".'
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const raw = await callProvider(
+    apiConfig,
+    [{ role: 'user', content: prompt }],
+    'Du bist ein präziser deutscher Lern-Redakteur. Antworte ausschließlich mit validem JSON ohne Markdown-Formatierung.',
+    { jsonMode: true }
+  );
+  const parsed = extractJsonObject(raw);
+  if (!parsed) {
+    throw new Error(
+      'Die KI konnte die Übung diesmal nicht sauber strukturieren. Bitte versuche es noch einmal (oder wähle ein anderes Modell in den Einstellungen).'
+    );
+  }
+  return normalizeExerciseObject(parsed, cleanIdea.slice(0, 60) || 'Eigene KI-Übung');
+}
+
 export async function generateDeepDiveExercises(apiConfig, task, wish = '') {
   const prompt = [
-    `Erstelle genau 3 konkrete, leicht verständliche Vertiefungs-Übungen auf Deutsch passend zur Lernaufgabe:`,
+    `Erstelle genau 3 konkrete, leicht verständliche Vertiefungs-Übungen auf Deutsch passend zur Lernaufgabe (ohne Markdown-Sternchen ** in den Strings):`,
     `Titel: "${task.title}"`,
     `Tool: "${task.toolName}"`,
     `Kurzbeschreibung: "${task.summary}"`,
     wish ? `Persönlicher Wunsch/Schwerpunkt des Nutzers: "${wish}"` : '',
     `Antworte AUSSCHLIESSLICH als JSON-Array mit 3 Objekten im Format:`,
-    `[{"title": "Kurzer Titel", "durationMin": 10, "description": "Konkrete Anleitung in 2-3 Sätzen", "examplePrompt": "Ein sofort kopierbarer Beispiel-Prompt"}]`
+    `[`,
+    `  {`,
+    `    "title": "Kurzer Titel ohne Markdown",`,
+    `    "durationMin": 10,`,
+    `    "tier": "${task.tier === 'pro' ? 'pro' : 'free'}",`,
+    `    "toolName": "${task.toolName || 'Gemini App'}",`,
+    `    "toolUrl": "${task.toolUrl || 'https://gemini.google.com/app'}",`,
+    `    "summary": "1-2 klare Sätze, was du konkret erreichst.",`,
+    `    "steps": ["Konkreter Schritt 1", "Konkreter Schritt 2", "Konkreter Schritt 3"],`,
+    `    "examplePrompt": "Ein sofort kopierbarer deutscher Beispiel-Prompt",`,
+    `    "background": {`,
+    `      "whyItMatters": "2-3 Sätze Hintergrundwissen.",`,
+    `      "proTip": "1 konkreter Praxis-Tipp.",`,
+    `      "goodToKnow": "1 kurzer Zusatzhinweis."`,
+    `    }`,
+    `  }`,
+    `]`
   ]
     .filter(Boolean)
     .join('\n');
 
-  const raw = await callProvider(apiConfig, [{ role: 'user', content: prompt }]);
+  const raw = await callProvider(
+    apiConfig,
+    [{ role: 'user', content: prompt }],
+    'Du bist ein präziser deutscher Lern-Redakteur. Antworte ausschließlich mit validem JSON.',
+    { jsonMode: true }
+  );
   const parsed = extractJsonArray(raw);
 
   if (parsed && parsed.length > 0) {
-    return parsed.slice(0, 3).map((item) => ({
-      title: String(item.title || 'Vertiefungs-Übung').trim(),
-      durationMin: Number(item.durationMin) > 0 ? Math.min(Number(item.durationMin), 60) : 10,
-      description: String(item.description || '').trim(),
-      examplePrompt: String(item.examplePrompt || '').trim()
-    }));
+    return parsed.slice(0, 3).map((item) => normalizeExerciseObject(item, `Vertiefung: ${task.title}`));
   }
 
-  // Fallback if model returned plain text
-  return [
-    {
-      title: `Vertiefung: ${task.title}`,
-      durationMin: 10,
-      description: raw.slice(0, 500),
-      examplePrompt: task.examplePrompt || ''
-    }
-  ];
+  throw new Error(
+    'Die KI konnte die 3 Vertiefungs-Übungen nicht sauber strukturieren. Bitte versuche es gleich noch einmal.'
+  );
 }
 
 export async function turnUpdateIntoExercise(apiConfig, updateItem) {
   const prompt = [
-    `Erkläre diese KI-Neuheit kurz auf Deutsch für interessierte Einsteiger und erstelle daraus EINE praktische 10-Minuten-Übung zum Ausprobieren.`,
+    `Erkläre diese KI-Neuheit kurz auf Deutsch für interessierte Einsteiger und erstelle daraus EINE praktische 10-Minuten-Übung zum Ausprobieren (ohne Markdown-Sternchen ** in den Strings).`,
     `Titel: "${updateItem.title}"`,
     `Quelle: "${updateItem.source}"`,
     `Info: "${updateItem.summaryDe}"`,
     `Antworte AUSSCHLIESSLICH als JSON-Objekt im Format:`,
-    `{"title": "10-Min-Übung: ...", "durationMin": 10, "summaryDe": "Kurze verständliche Erklärung in 2 Sätzen", "steps": ["Schritt 1", "Schritt 2", "Schritt 3"], "examplePrompt": "Ein kopierbarer Beispiel-Prompt"}`
+    `{`,
+    `  "title": "10-Min-Übung: ...",`,
+    `  "durationMin": 10,`,
+    `  "tier": "free",`,
+    `  "toolName": "Gemini App",`,
+    `  "toolUrl": "https://gemini.google.com/app",`,
+    `  "summaryDe": "Kurze verständliche Erklärung in 2 Sätzen",`,
+    `  "steps": ["Schritt 1", "Schritt 2", "Schritt 3"],`,
+    `  "examplePrompt": "Ein kopierbarer deutscher Beispiel-Prompt",`,
+    `  "background": {`,
+    `    "whyItMatters": "2-3 Sätze Hintergrundwissen.",`,
+    `    "proTip": "1 Praxis-Tipp.",`,
+    `    "goodToKnow": "1 kurzer Zusatzhinweis."`,
+    `  }`,
+    `}`
   ].join('\n');
 
-  const raw = await callProvider(apiConfig, [{ role: 'user', content: prompt }]);
+  const raw = await callProvider(
+    apiConfig,
+    [{ role: 'user', content: prompt }],
+    'Du bist ein präziser deutscher Lern-Redakteur. Antworte ausschließlich mit validem JSON.',
+    { jsonMode: true }
+  );
   const parsed = extractJsonObject(raw);
 
   if (parsed) {
+    const normalized = normalizeExerciseObject(parsed, `10-Min-Übung: ${updateItem.title}`);
     return {
-      title: String(parsed.title || `Übung: ${updateItem.title}`).trim(),
-      durationMin: Number(parsed.durationMin) > 0 ? Math.min(Number(parsed.durationMin), 45) : 10,
-      summaryDe: String(parsed.summaryDe || updateItem.summaryDe).trim(),
-      steps: Array.isArray(parsed.steps)
-        ? parsed.steps.map((s) => String(s).trim()).filter(Boolean)
-        : [updateItem.practiceIdeaDe || 'Öffne das passende Tool und teste die neue Funktion in Ruhe aus.'],
-      examplePrompt: String(parsed.examplePrompt || '').trim()
+      ...normalized,
+      summaryDe: stripMarkdown(parsed.summaryDe || updateItem.summaryDe)
     };
   }
 
-  return {
-    title: `10-Min-Übung: ${updateItem.title}`,
-    durationMin: 10,
-    summaryDe: raw.slice(0, 320),
-    steps: [updateItem.practiceIdeaDe || 'Lies den Originalartikel kurz an und probiere das Feature selbst aus.'],
-    examplePrompt: `Erkläre mir diese Google-AI-Neuheit einfach und gib mir eine 10-Minuten-Übung dazu: ${updateItem.title}`
-  };
+  throw new Error(
+    'Die Neuheit konnte nicht sauber in eine Übung umgewandelt werden. Bitte versuche es gleich noch einmal.'
+  );
 }

@@ -7,9 +7,10 @@ import {
   Loader2,
   BookmarkPlus,
   Trash2,
-  KeyRound
+  KeyRound,
+  Check
 } from 'lucide-react';
-import { askAICoach, AI_PROVIDERS } from '../utils/aiClient.js';
+import { askAICoach, generateExerciseFromIdea, AI_PROVIDERS } from '../utils/aiClient.js';
 import { openInGemini } from '../utils/geminiBridge.js';
 
 const STARTER_PROMPTS = [
@@ -18,6 +19,96 @@ const STARTER_PROMPTS = [
   'Gib mir 3 clevere Prompt-Ideen für meinen Familienalltag.',
   'Wie erstelle ich einen richtig guten Clip in Google Flow?'
 ];
+
+function renderInlineFormatting(text, keyPrefix) {
+  const parts = [];
+  const regex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  let lastIndex = 0;
+  let match;
+  let tokenIdx = 0;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push(<strong key={`${keyPrefix}-b-${tokenIdx}`}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith('`') && token.endsWith('`')) {
+      parts.push(
+        <code key={`${keyPrefix}-c-${tokenIdx}`} className="chat-inline-code">
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    lastIndex = match.index + token.length;
+    tokenIdx += 1;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function renderFormattedMessage(text) {
+  const lines = String(text || '').split('\n');
+  const blocks = [];
+  let listType = null;
+  let listItems = [];
+
+  const flushList = (key) => {
+    if (listItems.length === 0) return;
+    if (listType === 'ol') {
+      blocks.push(
+        <ol key={key} className="chat-formatted-list">
+          {listItems.map((item, i) => (
+            <li key={i}>{renderInlineFormatting(item, `${key}-${i}`)}</li>
+          ))}
+        </ol>
+      );
+    } else {
+      blocks.push(
+        <ul key={key} className="chat-formatted-list">
+          {listItems.map((item, i) => (
+            <li key={i}>{renderInlineFormatting(item, `${key}-${i}`)}</li>
+          ))}
+        </ul>
+      );
+    }
+    listType = null;
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(`list-${idx}`);
+      return;
+    }
+    const bulletMatch = line.match(/^[-*•]\s+(.+)/);
+    const orderedMatch = line.match(/^\d+\.\s+(.+)/);
+    if (bulletMatch) {
+      if (listType && listType !== 'ul') flushList(`list-${idx}`);
+      listType = 'ul';
+      listItems.push(bulletMatch[1]);
+    } else if (orderedMatch) {
+      if (listType && listType !== 'ol') flushList(`list-${idx}`);
+      listType = 'ol';
+      listItems.push(orderedMatch[1]);
+    } else {
+      flushList(`list-${idx}`);
+      blocks.push(
+        <p key={`p-${idx}`} className="chat-formatted-p">
+          {renderInlineFormatting(line, `p-${idx}`)}
+        </p>
+      );
+    }
+  });
+
+  flushList('list-end');
+  return blocks;
+}
 
 export default function AICoachView({
   hasApiKey,
@@ -39,6 +130,8 @@ export default function AICoachView({
   const [bridgeQuestion, setBridgeQuestion] = useState('');
   const [bridgeTopic, setBridgeTopic] = useState('Gemini Alltag');
   const [loading, setLoading] = useState(false);
+  const [creatingExerciseIdx, setCreatingExerciseIdx] = useState(null);
+  const [savedExerciseIdxs, setSavedExerciseIdxs] = useState({});
   const [error, setError] = useState('');
   const messagesEndRef = useRef(null);
 
@@ -75,17 +168,27 @@ export default function AICoachView({
     }
   };
 
-  const handleSaveAsExercise = (content) => {
-    onAddCustomTask({
-      title: `KI-Coach Tipp: ${content.slice(0, 48).replace(/\s+/g, ' ')}...`,
-      durationMin: 10,
-      tier: 'free',
-      toolName: 'KI-Coach',
-      toolUrl: 'https://gemini.google.com/app',
-      summary: content.slice(0, 360),
-      sourceLabel: 'Aus KI-Coach'
-    });
-    onToast('Antwort als Übung in „Eigene Impulse“ gespeichert!');
+  const handleCreateExerciseFromMessage = async (msgIdx) => {
+    if (creatingExerciseIdx !== null) return;
+    const assistantMsg = messages[msgIdx];
+    const prevUserMsg = [...messages.slice(0, msgIdx)].reverse().find((m) => m.role === 'user');
+    const idea = prevUserMsg?.content || 'Praktische KI-Übung';
+
+    setError('');
+    setCreatingExerciseIdx(msgIdx);
+    try {
+      const ex = await generateExerciseFromIdea(apiConfig, idea, assistantMsg.content);
+      onAddCustomTask({
+        ...ex,
+        sourceLabel: 'Aus KI-Coach'
+      });
+      setSavedExerciseIdxs((prev) => ({ ...prev, [msgIdx]: true }));
+      onToast('Komplette Übung unter „Eigene Impulse“ gespeichert!');
+    } catch (err) {
+      setError(err.message || 'Übung konnte nicht erstellt werden. Bitte erneut versuchen.');
+    } finally {
+      setCreatingExerciseIdx(null);
+    }
   };
 
   const handleBridgeOpen = async (customText) => {
@@ -126,7 +229,10 @@ export default function AICoachView({
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              onClick={() => setMessages([messages[0]])}
+              onClick={() => {
+                setMessages([messages[0]]);
+                setSavedExerciseIdxs({});
+              }}
             >
               <Trash2 size={14} />
               Chat leeren
@@ -147,23 +253,38 @@ export default function AICoachView({
       {hasApiKey ? (
         <div className="chat-card">
           <div className="chat-messages">
-            {messages.map((msg, idx) => (
-              <div key={idx} className={`chat-bubble ${msg.role}`}>
-                <div>{msg.content}</div>
-                {msg.role === 'assistant' && idx > 0 && (
-                  <div className="chat-bubble-actions">
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => handleSaveAsExercise(msg.content)}
-                    >
-                      <BookmarkPlus size={14} />
-                      Als Übung merken
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
+            {messages.map((msg, idx) => {
+              const isCreating = creatingExerciseIdx === idx;
+              const isSaved = Boolean(savedExerciseIdxs[idx]);
+              return (
+                <div key={idx} className={`chat-bubble ${msg.role}`}>
+                  <div>{msg.role === 'assistant' ? renderFormattedMessage(msg.content) : msg.content}</div>
+                  {msg.role === 'assistant' && idx > 0 && (
+                    <div className="chat-bubble-actions">
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${isSaved ? 'btn-soft' : 'btn-secondary'}`}
+                        disabled={isCreating || isSaved}
+                        onClick={() => handleCreateExerciseFromMessage(idx)}
+                      >
+                        {isCreating ? (
+                          <Loader2 size={14} className="spin" />
+                        ) : isSaved ? (
+                          <Check size={14} />
+                        ) : (
+                          <BookmarkPlus size={14} />
+                        )}
+                        {isCreating
+                          ? 'Erstelle Übung...'
+                          : isSaved
+                            ? 'Als Übung gespeichert'
+                            : 'Als komplette Übung erstellen'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             {loading && (
               <div className="chat-bubble assistant" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                 <Loader2 size={16} className="spin" />

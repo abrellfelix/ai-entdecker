@@ -13,6 +13,7 @@ import {
   Trash2
 } from 'lucide-react';
 import { copyToClipboard } from '../utils/geminiBridge.js';
+import { stripMarkdown } from '../utils/aiClient.js';
 
 export default function TaskCard({
   task,
@@ -34,23 +35,19 @@ export default function TaskCard({
   };
 
   const hasBackground = Boolean(task.background && task.background.whyItMatters);
-  const hasDetails =
-    hasBackground ||
-    (task.steps && task.steps.length > 0) ||
-    Boolean(task.examplePrompt) ||
-    Boolean(note) ||
-    !task.sourceLabel;
+  // Every card can always be expanded so notes, links, Ask AI, and delete stay accessible
+  const hasDetails = true;
+  const cleanTitle = stripMarkdown(task.title);
+  const cleanSummary = stripMarkdown(task.summary);
 
   const handleCardHeaderClick = () => {
-    if (hasDetails) {
-      setExpanded((prev) => !prev);
-    }
+    setExpanded((prev) => !prev);
   };
 
   return (
     <article className={`task-card ${done ? 'done' : ''}`} id={`card-${task.id}`}>
       <div
-        className={`task-top-row ${hasDetails ? 'clickable' : ''}`}
+        className="task-top-row clickable"
         onClick={handleCardHeaderClick}
       >
         <button
@@ -62,17 +59,17 @@ export default function TaskCard({
             onToggle(task.id);
           }}
           aria-pressed={done}
-          aria-label={done ? `${task.title} als offen markieren` : `${task.title} abhaken`}
+          aria-label={done ? `${cleanTitle} als offen markieren` : `${cleanTitle} abhaken`}
         >
           {done && <Check size={16} strokeWidth={3} />}
         </button>
 
         <div className="task-main">
           <div className="task-title-row">
-            <span className="task-title">{task.title}</span>
+            <span className="task-title">{cleanTitle}</span>
           </div>
 
-          {task.summary && <p className="task-summary">{task.summary}</p>}
+          {cleanSummary && <p className="task-summary">{cleanSummary}</p>}
 
           <div className="task-meta-row">
             <span className={`tag ${task.tier === 'pro' ? 'tag-pro' : 'tag-free'}`}>
@@ -95,19 +92,36 @@ export default function TaskCard({
           </div>
         </div>
 
-        <button
-          id={`expand-${task.id}`}
-          type="button"
-          className="task-expand-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            setExpanded((prev) => !prev);
-          }}
-          aria-expanded={expanded}
-          aria-label={expanded ? 'Details schließen' : 'Details öffnen'}
-        >
-          {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        </button>
+        <div className="task-row-controls">
+          {onDeleteCustom && (
+            <button
+              id={`delete-quick-${task.id}`}
+              type="button"
+              className="task-delete-quick-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDeleteCustom(task.id);
+              }}
+              title="Übung entfernen"
+              aria-label={`${cleanTitle} entfernen`}
+            >
+              <Trash2 size={16} />
+            </button>
+          )}
+          <button
+            id={`expand-${task.id}`}
+            type="button"
+            className="task-expand-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded((prev) => !prev);
+            }}
+            aria-expanded={expanded}
+            aria-label={expanded ? 'Details schließen' : 'Details öffnen'}
+          >
+            {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </button>
+        </div>
       </div>
 
       {expanded && hasDetails && (
@@ -212,12 +226,13 @@ export default function TaskCard({
             )}
             {onDeleteCustom && (
               <button
+                id={`delete-${task.id}`}
                 type="button"
                 className="btn btn-danger btn-sm"
                 onClick={() => onDeleteCustom(task.id)}
               >
                 <Trash2 size={14} />
-                Entfernen
+                Übung entfernen
               </button>
             )}
           </div>

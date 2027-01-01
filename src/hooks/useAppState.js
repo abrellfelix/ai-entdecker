@@ -167,6 +167,16 @@ export function useAppState() {
 
   const addCustomTask = useCallback((task) => {
     const id = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const rawBg = task.background;
+    const background =
+      rawBg && typeof rawBg === 'object' && String(rawBg.whyItMatters || '').trim()
+        ? {
+            whyItMatters: String(rawBg.whyItMatters).trim(),
+            proTip: String(rawBg.proTip || '').trim(),
+            goodToKnow: String(rawBg.goodToKnow || '').trim()
+          }
+        : null;
+
     const newTask = {
       id,
       title: String(task.title || 'Eigene Übung').trim(),
@@ -175,8 +185,19 @@ export function useAppState() {
       toolName: String(task.toolName || 'Eigener Impuls').trim(),
       toolUrl: String(task.toolUrl || 'https://gemini.google.com/app').trim(),
       summary: String(task.summary || '').trim(),
-      steps: Array.isArray(task.steps) && task.steps.length > 0 ? task.steps : [],
+      steps: Array.isArray(task.steps)
+        ? task.steps.map((s) => String(s || '').trim()).filter(Boolean)
+        : [],
       examplePrompt: String(task.examplePrompt || '').trim(),
+      ...(background ? { background } : {}),
+      geminiAskPrompt: String(
+        task.geminiAskPrompt || `Erkläre mir diese Übung einfach auf Deutsch: ${task.title || ''}`
+      ).trim(),
+      geminiDeepDivePrompt: String(
+        task.geminiDeepDivePrompt ||
+          `Gib mir 3 weitere praktische 10-Minuten-Übungen passend zu: ${task.title || ''}`
+      ).trim(),
+      bonusImpulses: Array.isArray(task.bonusImpulses) ? task.bonusImpulses : [],
       sourceLabel: String(task.sourceLabel || 'Eigene Übung').trim(),
       createdAt: new Date().toISOString()
     };
@@ -188,11 +209,16 @@ export function useAppState() {
   }, []);
 
   const removeCustomTask = useCallback((taskId) => {
-    setState((prev) => ({
-      ...prev,
-      customTasks: prev.customTasks.filter((t) => t.id !== taskId),
-      completedTasks: prev.completedTasks.filter((id) => id !== taskId)
-    }));
+    setState((prev) => {
+      const nextNotes = { ...prev.taskNotes };
+      delete nextNotes[taskId];
+      return {
+        ...prev,
+        customTasks: prev.customTasks.filter((t) => t.id !== taskId),
+        completedTasks: prev.completedTasks.filter((id) => id !== taskId),
+        taskNotes: nextNotes
+      };
+    });
   }, []);
 
   const markUpdatesSeen = useCallback((ids) => {
