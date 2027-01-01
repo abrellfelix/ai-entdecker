@@ -1,0 +1,20 @@
+{
+  "name": "AI-Entdecker",
+  "short_name": "AI-Entdecker",
+  "description": "Schritt für Schritt in die KI-Welt – interaktive Lernakademie für Google AI, Gemini & Antigravity.",
+  "lang": "de",
+  "start_url": "/ai-entdecker/",
+  "scope": "/ai-entdecker/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#faf8f5",
+  "theme_color": "#0d7377",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

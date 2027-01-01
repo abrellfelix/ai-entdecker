@@ -1,0 +1,105 @@
+{
+  "lastUpdated": "2027-01-01T08:00:00Z",
+  "sourceNote": "Kuratierte Start-Neuheiten plus automatische wöchentliche Updates aus offiziellen Google-AI-Feeds.",
+  "items": [
+    {
+      "id": "curated-gemini-helium-2026",
+      "title": "Gemini Helium: Schneller, sparsamer und als neues Standard-Modell live",
+      "category": "Gemini",
+      "date": "2026-12-29",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "curated": true,
+      "summaryDe": "Mit Gemini Helium liefert Google sein neuestes schnelles Modell für Alltag, Coding und Agenten – gleiche Top-Leistung wie der Vorgänger bei deutlich weniger Token-Verbrauch. Es läuft u. a. in der Gemini App, in Google AI Studio und als schneller Ausführer im Antigravity Orchestrator.",
+      "practiceIdeaDe": "Teste in Google Antigravity den Orchestrator (Gemini Neon als Planer + Gemini Helium als Ausführer) und vergleiche Tempo und Kontingent-Verbrauch."
+    },
+    {
+      "id": "curated-70-tips-2026",
+      "title": "70 hilfreiche Google-AI-Tipps und Prompts für den Alltag",
+      "category": "Gemini",
+      "date": "2026-12-21",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "curated": true,
+      "summaryDe": "Google hat die 70 besten Prompt-Ideen des Jahres gesammelt – von Gemini Live und Gemini Notebook über KI-Suche bis Google Fotos. Perfekte Inspirationsquelle, wenn man mal etwas Neues ausprobieren möchte.",
+      "practiceIdeaDe": "Öffne den Beitrag, picke dir 2 Ideen für deinen Alltag heraus und speichere sie als eigene Mini-Übung in deiner AI-Entdecker-Checkliste."
+    },
+    {
+      "id": "curated-gemini-4-argon-2026",
+      "title": "Gemini 4 Argon rollt in der Gemini App für AI Pro & Ultra aus",
+      "category": "Gemini",
+      "date": "2026-12-15",
+      "source": "Gemini Release Notes",
+      "url": "https://gemini.google/release-notes/",
+      "curated": true,
+      "summaryDe": "In den Dezember-Updates wurde Gemini 4 Argon in der Gemini App für Google-AI-Pro- und Ultra-Abonnenten freigeschaltet. Gleichzeitig wandelt Google gespeicherte „Gems“ schrittweise in flexiblere „Skills“ um – bestehende Gems werden automatisch übernommen.",
+      "practiceIdeaDe": "Schau in der Gemini App nach den verfügbaren Modellen und stelle derselben anspruchsvollen Frage einmal die schnelle und einmal die tiefere Denk-Option."
+    },
+    {
+      "id": "curated-nano-banana-3-2026",
+      "title": "Nano Banana 3: Präzisere Bilder, Ebenen & bis zu 10 Bilder auf einmal",
+      "category": "Bild & Video",
+      "date": "2026-12-08",
+      "source": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "curated": true,
+      "summaryDe": "Googles neues Bildmodell Nano Banana 3 landet in Gemini und Google Flow. Es überzeugt mit klarerem Text im Bild, präzisen Schritt-für-Schritt-Bearbeitungen, Transparenz/Ebenen-Steuerung und erlaubt Pro-Abonnenten bis zu 10 Varianten gleichzeitig.",
+      "practiceIdeaDe": "Erstelle in Gemini eine deutsche Infografik zu einem Hobby-Thema und ändere anschließend in derselben Unterhaltung gezielt Farbschema und Hintergrund."
+    },
+    {
+      "id": "curated-project-genie-4-2026",
+      "title": "Project Genie Update mit Genie 4: Interaktive KI-Welten mit Ton",
+      "category": "Bild & Video",
+      "date": "2026-11-18",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+      "curated": true,
+      "summaryDe": "DeepMind hat Genie 4 angekündigt – interaktive 3D-Welten mit Umgebungsgeräuschen, realistischerer Physik und Dialogen. Google-AI-Pro-Mitglieder können sich auf labs.google/projectgenie auf die Warteliste setzen.",
+      "practiceIdeaDe": "Besuche labs.google/projectgenie und schau dir die Demos an – oder trage dich optional für die AI-Pro-Warteliste ein."
+    },
+    {
+      "id": "curated-notebook-rebrand-2026",
+      "title": "Aus NotebookLM wird Gemini Notebook – mit Video-Overviews & neuen Studio-Tools",
+      "category": "Wissen & Notebook",
+      "date": "2026-10-20",
+      "source": "Gemini Notebook",
+      "url": "https://notebook.google/intl/de/plans",
+      "curated": true,
+      "summaryDe": "NotebookLM heißt jetzt Gemini Notebook und hat mächtige Studio-Funktionen erhalten: erzählte Video-Overviews, interaktive Audio-Podcasts, Mind Maps, Datentabellen, Präsentationen (PPTX-Export) sowie Code-Ausführung für Datenanalysen (Rollout im Web für Pro).",
+      "practiceIdeaDe": "Lade 2 interessante Artikel oder ein PDF in notebook.google hoch und erzeuge im Studio-Panel sowohl eine Mind Map als auch einen Audio Overview."
+    },
+    {
+      "id": "curated-ai-pro-bundle-2026",
+      "title": "Google AI Pro Bundle: 5 TB Speicher, YouTube Premium Lite & Google Home Premium",
+      "category": "Abo & Extras",
+      "date": "2026-10-10",
+      "source": "Google One",
+      "url": "https://one.google.com/intl/de_de/about/google-ai-plans/",
+      "curated": true,
+      "summaryDe": "Im Google-AI-Pro-Abo stecken neben KI-Tools auch 5 TB Speicher (teilbar mit bis zu 5 Familienmitgliedern), YouTube Premium Lite (Einzelmitgliedschaft nach Probeabo-Ende) und Google Home Premium (Standard, 30 Tage Ereignisverlauf) ohne Aufpreis.",
+      "practiceIdeaDe": "Prüfe heute unter one.google.com und youtube.com/paid_memberships, ob alle deine inkludierten Abo-Extras bereits aktiv sind."
+    },
+    {
+      "id": "curated-antigravity-orchestrator-2026",
+      "title": "Google Antigravity: Orchestrator, Skills & automatische Cloud-Workflows",
+      "category": "Antigravity",
+      "date": "2026-10-05",
+      "source": "Google Antigravity",
+      "url": "https://antigravity.google/docs/models/",
+      "curated": true,
+      "summaryDe": "Mit dem Orchestrator kombiniert Antigravity ein starkes Planungsmodell (z. B. Gemini Neon) mit einem schnellen Ausführer (Gemini Helium) in einem einzigen Chat. Dazu kommen eigene Skills, Plugins, /browser-Tests und Cloud Automations.",
+      "practiceIdeaDe": "Starte dein nächstes Mini-Projekt in Antigravity mit Orchestrator (Neon High) und tippe als Allererstes `/grill-me`, um deine Idee sauber durchzudenken."
+    },
+    {
+      "id": "curated-flow-whisk-merge-2026",
+      "title": "Google Flow vereint Video-Erstellung (Veo / Omni) und Whisk-Remix-Funktionen",
+      "category": "Bild & Video",
+      "date": "2026-09-15",
+      "source": "Google Labs",
+      "url": "https://labs.google",
+      "curated": true,
+      "summaryDe": "Das frühere Bilder-Remix-Tool Whisk ist jetzt direkt in Google Flow integriert. Pro-Nutzer erhalten monatlich 1.000 Flow-Credits (plus tägliches Basisguthaben) sowie 10.000 Flow-Music-Credits für eigene Lyria-Soundtracks.",
+      "practiceIdeaDe": "Öffne Google Flow über labs.google und belebe ein eigenes Bild über den Modus „Frames to Video“ in einen 5-Sekunden-Clip."
+    }
+  ]
+}
