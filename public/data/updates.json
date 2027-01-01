@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T11:11:33.223Z",
+  "lastUpdated": "2027-01-01T13:40:18.141Z",
   "sourceNote": "Kuratierte Highlights plus automatisch aufbereitete Google-AI-Neuheiten mit fertigen 10-Minuten-Übungen.",
   "rejectedUrls": [
     "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
@@ -8,7 +8,12 @@
     "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
     "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
     "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/"
   ],
   "items": [
     {
@@ -207,6 +212,134 @@
       }
     },
     {
+      "id": "rss-blog-google-innovation-and-a-72acf6de75",
+      "title": "Lyria 4 in Google Flow Music: Musikproduktion leicht gemacht",
+      "category": "Bild & Video",
+      "date": "2026-12-15",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Mit Lyria 4 kannst du in Google Flow Music eigene Songs erstellen, gezielt bearbeiten und sogar Instrumentenspuren trennen. Das Modell liefert Klang in Studioqualität und versteht musikalische Wünsche noch präziser.",
+      "practiceIdeaDe": "Erstelle heute deinen ersten eigenen 10-Minuten-Song in Google Flow Music.",
+      "exercise": {
+        "id": "news-ex-72acf6de75",
+        "title": "10-Min-Übung: Euren eigenen Familiensong komponieren",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Google Flow Music",
+        "toolUrl": "https://labs.google/flow",
+        "summary": "Du generierst ein kurzes Musikstück nach deinen Vorstellungen und probierst erste Bearbeitungsschritte aus.",
+        "steps": [
+          "Öffne Google Flow Music in deinem Browser.",
+          "Wähle ein Genre und gib einen kurzen Text ein, worum es in dem Lied gehen soll (z. B. ein fröhliches Lied über einen Sonntagsspaziergang).",
+          "Generiere den Song, höre ihn dir an und passe bei Bedarf einzelne Elemente über die Bearbeitungsfunktionen an."
+        ],
+        "examplePrompt": "Ein fröhlicher Popsong mit Ukulele und Klavier über einen wunderschönen Tag am See, eingängiger Refrain für Kinder.",
+        "background": {
+          "whyItMatters": "Moderne KI-Musikmodelle wie Lyria 4 analysieren Songstrukturen, Harmonien und Rhythmen in Echtzeit. Dadurch klingen die Ergebnisse nicht mehr roboterhaft, sondern überraschend natürlich und musikalisch stimmig. Das macht kreatives Musikmachen für jeden zugänglich, ganz ohne Instrumenten-Vorkenntnisse.",
+          "proTip": "Sei bei der Beschreibung konkret: Nenne Musikinstrumente und Stimmungen statt nur allgemeiner Begriffe wie 'gute Musik'.",
+          "goodToKnow": "Achte bei selbst generierten Songs darauf, wie du sie nutzen möchtest – für den privaten Familiengebrauch ist das Ausprobieren ideal, bei kommerzieller Nutzung gelten die jeweiligen Plattform-Richtlinien."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-d6611e3edd",
+      "title": "KI-Bilder sicherer erkennen: Neues Update für SynthID Detector",
+      "category": "Bild & Video",
+      "date": "2026-12-10",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Google erweitert seinen SynthID Detector: Das Werkzeug prüft ab sofort auch C2PA-Herkunftsnachweise (Content Credentials) in Mediendateien. Zusätzlich startet eine neue Verify AI API, mit der Plattformen KI-Inhalte automatisiert erkennen können. Für den Alltag heißt das: Es wird einfacher einzuschätzen, ob ein Bild echt oder mit KI erstellt wurde.",
+      "practiceIdeaDe": "Trainiere in 10 Minuten gemeinsam mit der Familie den schnellen KI-Faktencheck für Fotos aus dem Netz.",
+      "exercise": {
+        "id": "news-ex-d6611e3edd",
+        "title": "10-Min-Übung: KI-Faktencheck für Fotos trainieren",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Gemini App",
+        "toolUrl": "https://gemini.google.com/app",
+        "summary": "Du lernst typische Merkmale von KI-Bildern zu erkennen und verstehst, wie Herkunftsnachweise wie SynthID und C2PA beim Prüfen helfen.",
+        "steps": [
+          "Wähle ein Foto aus dem Alltag oder lass dir in Gemini zum Testen ein realistisch wirkendes Bild erstellen (z. B. ein Picknick im Park).",
+          "Lade das Bild im Chat hoch und kopiere den Beispiel-Prompt hinein, um es gemeinsam auf mögliche KI-Hinweise zu prüfen.",
+          "Besprecht kurz in der Familie, warum unsichtbare Wasserzeichen (SynthID) und Herkunftsnachweise (C2PA) zuverlässiger sind als das bloße Auge."
+        ],
+        "examplePrompt": "Prüfe dieses Bild wie ein freundlicher Mediencoach für Familien: Welche sichtbaren Hinweise könnten auf KI hindeuten (z. B. Hände, Schrift, Schatten, Hintergrund) und welche kurzen Fragen sollte man sich vor dem Weiterleiten stellen? Erkläre außerdem in zwei einfachen Sätzen, wie SynthID und C2PA beim Prüfen helfen.",
+        "background": {
+          "whyItMatters": "KI-generierte Fotos und Videos werden immer schwerer von echten Aufnahmen zu unterscheiden. SynthID bettet unsichtbare digitale Wasserzeichen direkt in KI-Inhalte von Google ein, während C2PA wie ein digitaler Herkunftspass von Kameras und Bearbeitungsprogrammen funktioniert. Zusammen helfen beide Verfahren dabei, Fälschungen im Alltag und in sozialen Netzwerken deutlich zuverlässiger zu erkennen.",
+          "proTip": "Schau bei verdächtigen Bildern zuerst auf kleine Details wie Spiegelungen, unleserliche Schilder oder unnatürliche Hände – und prüfe die Quelle, bevor du ein Bild in der Familiengruppe weiterleitest.",
+          "goodToKnow": "Der SynthID Detector und die Verify AI API sind möglicherweise noch nicht für jedes Konto und in jeder Region sofort verfügbar. Ein fehlendes Wasserzeichen garantiert nicht automatisch, dass ein Bild echt ist – etwa bei stark beschnittenen Screenshots oder KI-Tools ohne entsprechende Kennzeichnung."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-6f49eb95de",
+      "title": "Eigene Browser-Spiele ohne Code: Google Playground wächst weiter",
+      "category": "Gemini",
+      "date": "2026-12-10",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Google erweitert Playground auf über 30 zusätzliche Länder und mehr als 40 weitere Sprachen. Damit lassen sich direkt im Browser eigene kleine Spiele bauen und teilen – ganz ohne Programmierkenntnisse. Das ist eine tolle Möglichkeit für kreative Familienprojekte und schnelle erste Spiele-Ideen.",
+      "practiceIdeaDe": "Entwirf in 10 Minuten ein eigenes Mini-Spiel für die Familie und teste sofort die erste spielbare Version.",
+      "exercise": {
+        "id": "news-ex-6f49eb95de",
+        "title": "10-Min-Übung: Dein erstes Mini-Spiel ohne Code testen",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Gemini App",
+        "toolUrl": "https://gemini.google.com/app",
+        "summary": "Du beschreibst eine einfache Spielidee in Alltagssprache und probierst sofort eine erste spielbare Browser-Version aus.",
+        "steps": [
+          "Überlegt euch gemeinsam ein kurzes Spielthema (z. B. Sterne einsammeln, Hindernissen ausweichen oder ein kleines Quiz).",
+          "Füge den Beispiel-Prompt in Gemini ein und passe Thema, Farben oder Tempo nach eurem Geschmack an.",
+          "Testet die erste Version und baut per kurzer Nachfrage eine Verbesserung ein (z. B. ein zusätzliches Level oder schnellere Hindernisse)."
+        ],
+        "examplePrompt": "Erstelle ein sehr einfaches, spielbares Mini-Spiel als einzelne HTML-Datei für die ganze Familie: Man steuert ein kleines Boot mit den Pfeiltasten, sammelt leuchtende Sterne ein und weicht schwimmenden Hindernissen aus. Baue einen Punktezähler, drei Leben und eine große Neustart-Taste ein. Erkläre mir danach in drei kurzen Sätzen, wie man es startet und steuert.",
+        "background": {
+          "whyItMatters": "Früher brauchte man für eigene Spiele Programmierkenntnisse und spezielle Entwicklungsumgebungen. Werkzeuge wie Google Playground und moderne KI-Assistenten nehmen diese Hürde weg: Du beschreibst einfach auf Deutsch, was passieren soll, und die KI übersetzt deine Idee in funktionierende Spiellogik. So werden Kinder und Erwachsene spielerisch von reinen Nutzern zu eigenen Gestaltern.",
+          "proTip": "Starte bewusst ganz klein mit nur einem Ziel und einer einfachen Steuerung. Extras wie Soundeffekte, Highscores oder neue Schwierigkeitsstufen ergänzt du besser danach Schritt für Schritt.",
+          "goodToKnow": "Die Ausweitung von Google Playground auf weitere Länder und Sprachen erfolgt schrittweise – falls du noch keinen direkten Zugriff hast, kannst du deine Spielideen schon jetzt kostenlos in der Gemini App testen. Achte beim Teilen eigener Spiele darauf, keine echten Namen, Fotos oder persönlichen Daten einzubauen."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-ede7fc8631",
+      "title": "Google AI Ultra mit Gemini 4 in Coding-Agenten nutzen",
+      "category": "Abo & Extras",
+      "date": "2026-12-09",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Wer ein Google-AI-Ultra-Abo hat, kann es jetzt mit Gemini 4 direkt in kompatiblen Coding-Agenten wie Amp, fx von Vercel, Hermes Agent, omp, OpenClaw, OpenCode und Pi verwenden. So lässt sich dein bestehendes Abo für Programmier-Aufgaben auch direkt in anderen Entwickler-Tools nutzen.",
+      "practiceIdeaDe": "Vergleiche in 10 Minuten die unterstützten Coding-Agenten und finde heraus, welches Tool am besten zu deinem nächsten kleinen Projekt passt.",
+      "exercise": {
+        "id": "news-ex-ede7fc8631",
+        "title": "10-Min-Übung: Den passenden Coding-Agenten finden",
+        "durationMin": 10,
+        "tier": "pro",
+        "toolName": "Gemini App",
+        "toolUrl": "https://gemini.google.com/app",
+        "summary": "Du vergleichst die neu unterstützten Coding-Agenten verständlich für dein eigenes Vorhaben und bereitest deinen ersten Test vor.",
+        "steps": [
+          "Notiere dir in einem Satz ein kleines Projekt, das du ausprobieren möchtest (z. B. eine einfache Webseite, ein Taschenrechner oder ein kleines Skript zum Sortieren von Dateien).",
+          "Öffne die Gemini App, kopiere den Beispiel-Prompt unten hinein und ergänze deine Projektidee.",
+          "Suche dir den empfohlenen Coding-Agenten aus, schau in die Hinweise deines Google-AI-Ultra-Abos und starte im gewählten Tool mit einer ersten kleinen Testaufgabe."
+        ],
+        "examplePrompt": "Ich möchte mit Gemini 4 und einem Coding-Agenten ein kleines Projekt umsetzen: [hier kurz dein Projekt beschreiben]. Vergleiche mir in einfacher Sprache die Tools Amp, fx von Vercel, Hermes Agent, omp, OpenClaw, OpenCode und Pi. Welche Vor- und Nachteile haben sie für mich, welches passt am besten zu meinem Projekt und wie lauten die ersten 3 Schritte für den Start?",
+        "background": {
+          "whyItMatters": "Im normalen Chat bekommst du Code meist nur als Antwort zum Kopieren. Coding-Agenten können Programmier-Aufgaben hingegen direkter in einer passenden Umgebung begleiten und mehrere Arbeitsschritte hintereinander unterstützen. Durch die Anbindung deines Google-AI-Ultra-Abos samt Gemini 4 kannst du dein vorhandenes Abo auch in spezialisierten Tools weiternutzen, statt alles doppelt einzurichten.",
+          "proTip": "Teste einen neuen Coding-Agenten immer zuerst an einem kleinen Übungsordner oder einer Kopie deiner Dateien. Überprüfe Änderungen vor dem Speichern kurz selbst, damit du jederzeit verstehst, was das Tool gerade anpasst.",
+          "goodToKnow": "Die direkte Nutzung in diesen Coding-Agenten gilt für den Google-AI-Ultra-Tarif und ist kein Teil des kostenlosen Gemini-Zugangs. Achte bei externen Tools außerdem darauf, nur die Projektdateien freizugeben, die für die jeweilige Aufgabe wirklich nötig sind."
+        }
+      }
+    },
+    {
       "id": "curated-nano-banana-3-2026",
       "title": "Nano Banana 3: Präzisere Bilder, Ebenen & bis zu 10 Bilder auf einmal",
       "category": "Bild & Video",
@@ -235,6 +368,39 @@
           "whyItMatters": "Lange Zeit waren KI-Bilder vor allem hübsch, aber im Alltag kaum direkt einsetzbar, weil Schriften verzerrt waren und kleine Änderungen das ganze Bild zerstörten. Nano Banana 3 adressiert genau diese Praxishürden mit sauberem Text-Rendering, Ebenen-Steuerung und konsistenter Bearbeitung über mehrere Schritte.",
           "proTip": "Arbeite nach dem Prinzip „erst Komposition, dann Text, dann Feinschliff“. So lassen sich selbst komplexe Infografiken Schritt für Schritt perfektionieren.",
           "goodToKnow": "Im Google-AI-Pro-Tarif kannst du bis zu 10 Varianten parallel anstoßen, was beim Ausprobieren von Farb- und Stilideen enorm Zeit spart."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-279f7439f9",
+      "title": "Nano Banana 3: Neue Bildstile und präzise Bearbeitung in Gemini",
+      "category": "Bild & Video",
+      "date": "2026-12-08",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Gemini bekommt mit dem Update auf Nano Banana 3 neue Stilpakete und feinere Werkzeuge zur Bildbearbeitung direkt in der App. Damit kannst du erstellte Bilder gezielt anpassen, ohne den gesamten Bildaufbau von vorn beginnen zu müssen. Das spart Zeit bei kreativen Projekten für Familie, Schule oder Beruf.",
+      "practiceIdeaDe": "Erstelle ein Fantasie-Familienwappen und passe einzelne Details mit präzisen Regieanweisungen gezielt an.",
+      "exercise": {
+        "id": "news-ex-279f7439f9",
+        "title": "10-Min-Übung: Eigenes Wappen mit Stilwechsel gestalten",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Gemini App",
+        "toolUrl": "https://gemini.google.com/app",
+        "summary": "Du generierst ein individuelles Bild und nutzt anschließend gezielte Nachbearbeitungs-Prompts, um Farben und Bildelemente punktgenau zu verändern.",
+        "steps": [
+          "Öffne die Gemini App im Browser oder auf dem Smartphone.",
+          "Kopiere den Beispiel-Prompt in das Eingabefeld und schicke ihn ab, um das Basisbild zu generieren.",
+          "Betrachte das Ergebnis und tippe auf das Bild oder formuliere eine gezielte Korrektur wie: 'Behalte das Wappen bei, aber ändere den Stil zu Aquarellfarben und mache den Hintergrund sonnengelb.'",
+          "Lade das fertige Lieblingsergebnis für dein nächstes Familien- oder Schulprojekt herunter."
+        ],
+        "examplePrompt": "Erstelle ein modernes, buntes Familienwappen als Vektorgrafik: In der Mitte ist ein freundlicher Löwe mit Brille, drumherum ein Buch, ein Pinsel und eine kleine Pflanze auf klarem, weißem Hintergrund.",
+        "background": {
+          "whyItMatters": "Frühere Bildgeneratoren haben bei Korrekturwünschen oft ein völlig neues Bild berechnet. Mit Nano Banana 3 versteht Gemini Bildkompositionen besser und kann einzelne Bereiche oder den Gesamtstil gezielt modifizieren, während Kernmotive erhalten bleiben. Das macht die visuelle Arbeit deutlich planbarer und frustfreier im Alltag.",
+          "proTip": "Benenne in deiner Folgeanweisung genau, was unverändert bleiben soll (z. B. 'Behalte den Löwen exakt so bei') und was sich ändern darf (z. B. 'nur die Farben im Hintergrund').",
+          "goodToKnow": "Die Bildbearbeitung steht in der Regel auch in der kostenlosen Version bereit. Lade keine echten Porträts fremder Personen ohne Erlaubnis hoch, um die Privatsphäre zu wahren."
         }
       }
     },
@@ -397,126 +563,6 @@
           "goodToKnow": "Achte beim Teilen von KI-Videos darauf, dass ein SynthID-Wasserzeichen eingebettet ist – und stelle keine realen Personen ohne deren Einverständnis irreführend dar."
         }
       }
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-a4534d5435",
-      "title": "How scientists really use AI, according to new data",
-      "category": "Wissen & Notebook",
-      "date": "2026-12-15",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-77ed80f7ef",
-      "title": "3 things we learned from 60 million AI interactions",
-      "category": "Gemini",
-      "date": "2026-12-15",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-48433b39df",
-      "title": "Lyria 4: Evolving music generation into co-production",
-      "category": "Bild & Video",
-      "date": "2026-12-15",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-72acf6de75",
-      "title": "Introducing Lyria 4 in Google Flow Music",
-      "category": "Bild & Video",
-      "date": "2026-12-15",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Lyria 4 launches in Google Flow Music with precise editing, audio references, stem separation, lyric translation, and more.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-d6611e3edd",
-      "title": "New updates to SynthID Detector",
-      "category": "Gemini",
-      "date": "2026-12-10",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-6f49eb95de",
-      "title": "Playground is expanding to more countries and languages around the world.",
-      "category": "Gemini",
-      "date": "2026-12-10",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-9223245df5",
-      "title": "These organizations are applying AI to climate and nature solutions",
-      "category": "Gemini",
-      "date": "2026-12-10",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "From cutting fertilizer use to tracking mangroves, 16 Asia-Pacific teams share climate and nature tools at Google DeepMind Demo Day.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-ede7fc8631",
-      "title": "Try your Google AI Ultra plan in eligible coding agents",
-      "category": "Abo & Extras",
-      "date": "2026-12-09",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-5ac9c6300c",
-      "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
-      "category": "Wissen & Notebook",
-      "date": "2026-12-09",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Google DeepMind and Cancer Research UK launch a data science fellowship to build agentic AI tools for cancer research. Get the details.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-279f7439f9",
-      "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
-      "category": "Bild & Video",
-      "date": "2026-12-08",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Announcing Nano Banana 3 in the Gemini app, bringing style packs and precision editing controls to your visual workflows.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
     },
     {
       "id": "rss-blog-google-innovation-and-a-be4a6b22ba",
