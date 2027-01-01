@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useAppState } from './hooks/useAppState.js';
 import PinGate from './components/PinGate.jsx';
 import Header from './components/Header.jsx';
@@ -12,7 +12,7 @@ import DeepDiveModal from './components/DeepDiveModal.jsx';
 import SettingsModal from './components/SettingsModal.jsx';
 
 const FALLBACK_UPDATES = {
-  lastUpdated: '2027-01-01T08:00:00Z',
+  lastUpdated: '2027-01-01T09:00:00Z',
   items: [
     {
       id: 'curated-gemini-helium-2026',
@@ -21,9 +21,26 @@ const FALLBACK_UPDATES = {
       date: '2026-12-29',
       source: 'Google AI Blog',
       url: 'https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/',
+      aiEnriched: true,
       summaryDe:
         'Mit Gemini Helium liefert Google sein neuestes schnelles Modell für Alltag, Coding und Agenten bei deutlich geringerem Token-Verbrauch.',
-      practiceIdeaDe: 'Teste in Google Antigravity den Orchestrator (Gemini Neon + Gemini Helium).'
+      practiceIdeaDe: 'Teste in Google Antigravity den Orchestrator (Gemini Neon + Gemini Helium).',
+      exercise: {
+        id: 'news-ex-gemini-helium-2026',
+        title: '10-Min-Übung: Gemini Helium live testen',
+        durationMin: 10,
+        tier: 'free',
+        toolName: 'Gemini App / Antigravity',
+        toolUrl: 'https://gemini.google.com/app',
+        summary: 'Erlebe selbst, wie schnell und präzise das neue Gemini-Helium-Modell reagiert.',
+        steps: [
+          'Öffne gemini.google.com oder Google Antigravity.',
+          'Stelle eine konkrete Aufgabe mit dem schnellen Standardmodell bzw. Orchestrator (Neon + Helium).',
+          'Achte auf Tempo und Struktur der Antwort.'
+        ],
+        examplePrompt:
+          'Erstelle mir eine übersichtliche 7-Tage-Checkliste für einen aufgeräumten Schreibtisch (max. 10 Minuten täglich) als kompakte Tabelle.'
+      }
     }
   ]
 };
@@ -84,6 +101,37 @@ export default function App() {
     };
   }, []);
 
+  const newsExercises = useMemo(() => {
+    return (updatesData?.items || [])
+      .filter((item) => item && item.exercise && item.exercise.id)
+      .map((item) => {
+        const ex = item.exercise;
+        return {
+          id: ex.id,
+          title: ex.title || `10-Min-Übung: ${item.title}`,
+          durationMin: ex.durationMin || 10,
+          tier: ex.tier === 'pro' ? 'pro' : 'free',
+          toolName: ex.toolName || item.source || 'Google AI',
+          toolUrl: ex.toolUrl || item.url || 'https://gemini.google.com/app',
+          summary: ex.summary || item.practiceIdeaDe || item.summaryDe,
+          steps: Array.isArray(ex.steps) ? ex.steps : [],
+          examplePrompt: ex.examplePrompt || '',
+          sourceLabel: 'Aus Neuheiten',
+          newsUrl: item.url,
+          newsDate: item.date,
+          geminiAskPrompt: `Erkläre mir diese Google-AI-Neuheit kurz auf verständlichem Deutsch ohne Fachjargon: "${item.title}" (${item.url})`,
+          geminiDeepDivePrompt: `Gib mir 3 weitere praktische 10-Minuten-Übungen zur Google-AI-Neuheit: "${item.title}" (${item.url})`,
+          bonusImpulses: [
+            {
+              title: `Originalartikel lesen: ${item.title.slice(0, 48)}`,
+              durationMin: 8,
+              description: item.summaryDe
+            }
+          ]
+        };
+      });
+  }, [updatesData]);
+
   const unreadUpdatesCount = (updatesData?.items || []).filter(
     (item) => !state.seenUpdateIds.includes(item.id)
   ).length;
@@ -126,6 +174,7 @@ export default function App() {
           <LearningPathsView
             state={state}
             metrics={metrics}
+            newsExercises={newsExercises}
             onToggleTask={handleToggleTask}
             onUpdateNote={updateNote}
             onAskAI={handleAskAI}
@@ -144,8 +193,10 @@ export default function App() {
           <UpdatesRadarView
             updatesData={updatesData}
             seenUpdateIds={state.seenUpdateIds}
+            completedTasks={state.completedTasks}
             hasApiKey={hasApiKey}
             apiConfig={apiConfig}
+            onToggleTask={handleToggleTask}
             onMarkSeen={markUpdatesSeen}
             onAddCustomTask={addCustomTask}
             onToast={showToast}
@@ -168,6 +219,7 @@ export default function App() {
           <ProgressView
             state={state}
             metrics={metrics}
+            newsExercises={newsExercises}
             onOpenQuiz={(mod) => setActiveQuizModule(mod)}
             onOpenSettings={() => setSettingsOpen(true)}
           />

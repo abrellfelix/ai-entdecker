@@ -6,10 +6,14 @@ import {
   CheckCheck,
   Loader2,
   Plus,
-  Check
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Clock
 } from 'lucide-react';
 import { turnUpdateIntoExercise } from '../utils/aiClient.js';
-import { openInGemini } from '../utils/geminiBridge.js';
+import { copyToClipboard, openInGemini } from '../utils/geminiBridge.js';
 
 const CATEGORIES = ['Alle', 'Gemini', 'Bild & Video', 'Wissen & Notebook', 'Antigravity', 'Abo & Extras'];
 
@@ -23,8 +27,10 @@ function formatDateDe(dateStr) {
 export default function UpdatesRadarView({
   updatesData,
   seenUpdateIds,
+  completedTasks = [],
   hasApiKey,
   apiConfig,
+  onToggleTask,
   onMarkSeen,
   onAddCustomTask,
   onToast
@@ -32,6 +38,7 @@ export default function UpdatesRadarView({
   const [category, setCategory] = useState('Alle');
   const [loadingId, setLoadingId] = useState(null);
   const [savedIds, setSavedIds] = useState({});
+  const [expandedExIds, setExpandedExIds] = useState({});
 
   const items = updatesData?.items || [];
   const unreadItems = items.filter((item) => !seenUpdateIds.includes(item.id));
@@ -49,7 +56,22 @@ export default function UpdatesRadarView({
     onToast(copied ? 'Monats-Radar-Prompt kopiert & Gemini geöffnet!' : 'Gemini geöffnet.');
   };
 
-  const handleConvertUpdate = async (item) => {
+  const toggleExerciseOpen = (item) => {
+    if (!seenUpdateIds.includes(item.id)) {
+      onMarkSeen([item.id]);
+    }
+    setExpandedExIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
+  };
+
+  const handleToggleExerciseDone = (item) => {
+    if (!item.exercise?.id || !onToggleTask) return;
+    if (!seenUpdateIds.includes(item.id)) {
+      onMarkSeen([item.id]);
+    }
+    onToggleTask(item.exercise.id);
+  };
+
+  const handleDeepDiveUpdate = async (item) => {
     if (!seenUpdateIds.includes(item.id)) {
       onMarkSeen([item.id]);
     }
@@ -67,19 +89,32 @@ export default function UpdatesRadarView({
           summary: exercise.summaryDe,
           steps: exercise.steps,
           examplePrompt: exercise.examplePrompt,
-          sourceLabel: 'Aus Neuheiten'
+          sourceLabel: 'KI-Vertiefung'
         });
         setSavedIds((prev) => ({ ...prev, [item.id]: true }));
-        onToast('10-Min-Übung per KI erstellt & zur Checkliste hinzugefügt!');
+        onToast('Zusätzliche Übung per KI in „Eigene Impulse“ erstellt!');
       } catch (err) {
-        onToast(err.message || 'KI-Erstellung fehlgeschlagen – nutze den direkten Speichern-Button.');
+        onToast(err.message || 'KI-Erstellung fehlgeschlagen – probiere es später erneut.');
       } finally {
         setLoadingId(null);
       }
       return;
     }
 
-    // Without API key: save ready 10-min exercise locally AND open helpful Gemini prompt
+    const copied = await openInGemini(
+      `Erkläre mir diese Google-AI-Neuheit kurz auf verständlichem Deutsch und gib mir 2 weiterführende 10-Minuten-Übungen dazu:\n"${item.title}"\nQuelle: ${item.url}`
+    );
+    onToast(copied ? 'Vertiefungs-Prompt kopiert & Gemini geöffnet!' : 'Gemini geöffnet!');
+  };
+
+  const handleFallbackConvert = async (item) => {
+    if (!seenUpdateIds.includes(item.id)) {
+      onMarkSeen([item.id]);
+    }
+    if (hasApiKey) {
+      await handleDeepDiveUpdate(item);
+      return;
+    }
     onAddCustomTask({
       title: `Neuheit testen: ${item.title}`,
       durationMin: 10,
@@ -137,7 +172,7 @@ export default function UpdatesRadarView({
           )}
         </div>
         <p className="page-intro-lead">
-          So verlierst du garantiert nie den Anschluss: Diese Übersicht wird automatisch jede Woche über offizielle Google-Quellen aktualisiert.
+          Relevante Google-AI-Updates werden jede Woche automatisch auf Deutsch aufbereitet und direkt mit einer abhakbaren 10-Minuten-Übung verknüpft.
           {updatesData?.lastUpdated && (
             <> Letzter Stand: <strong>{formatDateDe(updatesData.lastUpdated)}</strong>.</>
           )}
@@ -180,6 +215,9 @@ export default function UpdatesRadarView({
           const isUnread = !seenUpdateIds.includes(item.id);
           const isSaved = Boolean(savedIds[item.id]);
           const isLoading = loadingId === item.id;
+          const ex = item.exercise;
+          const isExDone = Boolean(ex?.id && completedTasks.includes(ex.id));
+          const isExOpen = Boolean(expandedExIds[item.id]);
 
           return (
             <article key={item.id} className={`update-card ${isUnread ? 'unread' : ''}`}>
@@ -187,6 +225,17 @@ export default function UpdatesRadarView({
                 <div className="inline-row" style={{ gap: 6 }}>
                   {isUnread && <span className="tag tag-new">Neu</span>}
                   <span className="tag tag-neutral">{item.category}</span>
+                  {ex && (
+                    <span className={`tag ${isExDone ? 'tag-free' : 'tag-accent'}`}>
+                      {isExDone ? (
+                        <>
+                          <Check size={11} /> Erledigt
+                        </>
+                      ) : (
+                        `Übung · ${ex.durationMin || 10} Min.`
+                      )}
+                    </span>
+                  )}
                 </div>
                 <span className="update-date">{formatDateDe(item.date)}</span>
               </div>
@@ -194,40 +243,151 @@ export default function UpdatesRadarView({
               <h3 className="update-title">{item.title}</h3>
               <p className="update-summary">{item.summaryDe}</p>
 
-              {item.practiceIdeaDe && (
-                <div className="update-practice-box">
-                  <strong>10-Minuten-Übungsidee</strong>
-                  {item.practiceIdeaDe}
+              {ex ? (
+                <div className="update-practice-box" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 8
+                    }}
+                  >
+                    <strong style={{ marginBottom: 0 }}>{ex.title}</strong>
+                    <button
+                      id={`toggle-update-ex-${item.id}`}
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      style={{ minHeight: 28, padding: '2px 6px' }}
+                      onClick={() => toggleExerciseOpen(item)}
+                      aria-expanded={isExOpen}
+                    >
+                      {isExOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                      {isExOpen ? 'Zuklappen' : 'Anleitung'}
+                    </button>
+                  </div>
+
+                  {!isExOpen && (
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                      <Clock size={13} style={{ flexShrink: 0, marginTop: 3 }} />
+                      <span>{ex.summary || item.practiceIdeaDe}</span>
+                    </div>
+                  )}
+
+                  {isExOpen && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      {ex.steps && ex.steps.length > 0 && (
+                        <ol className="task-steps" style={{ fontSize: '0.82rem', paddingLeft: 18 }}>
+                          {ex.steps.map((s, idx) => (
+                            <li key={idx}>{s}</li>
+                          ))}
+                        </ol>
+                      )}
+                      {ex.examplePrompt && (
+                        <div className="prompt-box" style={{ padding: 10, background: 'var(--bg-surface)' }}>
+                          <div className="prompt-box-header">
+                            <span>Beispiel-Prompt</span>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              style={{ minHeight: 30, padding: '4px 8px', fontSize: '0.75rem' }}
+                              onClick={async () => {
+                                const ok = await copyToClipboard(ex.examplePrompt);
+                                onToast(ok ? 'Prompt kopiert!' : 'Bitte manuell markieren.');
+                              }}
+                            >
+                              <Copy size={12} />
+                              Kopieren
+                            </button>
+                          </div>
+                          <div className="prompt-box-text" style={{ fontSize: '0.8rem' }}>
+                            {ex.examplePrompt}
+                          </div>
+                        </div>
+                      )}
+                      {ex.toolUrl && (
+                        <a
+                          href={ex.toolUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-soft btn-sm"
+                          style={{ alignSelf: 'flex-start' }}
+                        >
+                          <ExternalLink size={13} />
+                          {ex.toolName || 'Tool öffnen'}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
+              ) : (
+                item.practiceIdeaDe && (
+                  <div className="update-practice-box">
+                    <strong>10-Minuten-Übungsidee</strong>
+                    {item.practiceIdeaDe}
+                  </div>
+                )
               )}
 
               <div className="update-card-actions">
-                <button
-                  id={`convert-update-${item.id}`}
-                  type="button"
-                  className={`btn btn-sm ${isSaved ? 'btn-soft' : 'btn-primary'}`}
-                  disabled={isLoading}
-                  onClick={() => handleConvertUpdate(item)}
-                >
-                  {isLoading ? (
-                    <Loader2 size={14} className="spin" />
-                  ) : isSaved ? (
-                    <Check size={14} />
-                  ) : (
-                    <Sparkles size={14} />
-                  )}
-                  {hasApiKey ? 'In 10-Min-Übung verwandeln' : 'Übung & in Gemini erklären'}
-                </button>
-                {!isSaved && hasApiKey && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => handleQuickSave(item)}
-                  >
-                    <Plus size={14} />
-                    Merken
-                  </button>
+                {ex ? (
+                  <>
+                    <button
+                      id={`done-update-${item.id}`}
+                      type="button"
+                      className={`btn btn-sm ${isExDone ? 'btn-soft' : 'btn-primary'}`}
+                      onClick={() => handleToggleExerciseDone(item)}
+                    >
+                      <Check size={14} />
+                      {isExDone ? 'Übung erledigt' : 'Übung abhaken'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={isLoading}
+                      onClick={() => handleDeepDiveUpdate(item)}
+                    >
+                      {isLoading ? (
+                        <Loader2 size={14} className="spin" />
+                      ) : isSaved ? (
+                        <Check size={14} />
+                      ) : (
+                        <Sparkles size={14} />
+                      )}
+                      {hasApiKey ? 'Weitere KI-Übung' : 'Vertiefen'}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      id={`convert-update-${item.id}`}
+                      type="button"
+                      className={`btn btn-sm ${isSaved ? 'btn-soft' : 'btn-primary'}`}
+                      disabled={isLoading}
+                      onClick={() => handleFallbackConvert(item)}
+                    >
+                      {isLoading ? (
+                        <Loader2 size={14} className="spin" />
+                      ) : isSaved ? (
+                        <Check size={14} />
+                      ) : (
+                        <Sparkles size={14} />
+                      )}
+                      {hasApiKey ? 'In 10-Min-Übung verwandeln' : 'Übung & in Gemini erklären'}
+                    </button>
+                    {!isSaved && hasApiKey && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => handleQuickSave(item)}
+                      >
+                        <Plus size={14} />
+                        Merken
+                      </button>
+                    )}
+                  </>
                 )}
+
                 {item.url && (
                   <a
                     href={item.url}

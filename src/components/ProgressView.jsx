@@ -29,7 +29,11 @@ const ICON_MAP = {
   Trophy
 };
 
-export default function ProgressView({ state, metrics, onOpenQuiz, onOpenSettings }) {
+export default function ProgressView({ state, metrics, newsExercises = [], onOpenQuiz, onOpenSettings }) {
+  const newsDone = newsExercises.filter((t) => state.completedTasks.includes(t.id)).length;
+  const newsTotal = newsExercises.length;
+  const newsPct = newsTotal > 0 ? Math.round((newsDone / newsTotal) * 100) : 0;
+
   return (
     <section aria-labelledby="progress-heading">
       <div className="page-intro">
@@ -47,11 +51,18 @@ export default function ProgressView({ state, metrics, onOpenQuiz, onOpenSetting
 
       <div className="stats-grid">
         <div className="stat-card">
-          <span className="stat-label">Gesamt erledigt</span>
+          <span className="stat-label">Lernpfade erledigt</span>
           <span className="stat-value">{metrics.overallPct}%</span>
           <span className="stat-sub">
             {metrics.completedCount} von {metrics.totalTasks} Aufgaben
           </span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-label">News-Übungen</span>
+          <span className="stat-value">
+            {newsDone}/{newsTotal}
+          </span>
+          <span className="stat-sub">{newsPct}% aus aktuellen Updates</span>
         </div>
         <div className="stat-card">
           <span className="stat-label">Quizze bestanden</span>
@@ -66,11 +77,6 @@ export default function ProgressView({ state, metrics, onOpenQuiz, onOpenSetting
             {metrics.unlockedBadges.length}/{BADGES.length}
           </span>
           <span className="stat-sub">Freigeschaltet</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Eigene Impulse</span>
-          <span className="stat-value">{state.customTasks.length}</span>
-          <span className="stat-sub">{metrics.customCompleted} davon erledigt</span>
         </div>
       </div>
 
@@ -101,6 +107,27 @@ export default function ProgressView({ state, metrics, onOpenQuiz, onOpenSetting
               </div>
             );
           })}
+          {newsTotal > 0 && (
+            <div className="path-progress-item">
+              <div className="path-progress-header">
+                <span>
+                  News-Übungen{' '}
+                  <span className="form-hint" style={{ fontWeight: 400 }}>
+                    (Automatisch aus Google-AI-Neuheiten)
+                  </span>
+                </span>
+                <span>
+                  {newsDone}/{newsTotal} ({newsPct}%)
+                </span>
+              </div>
+              <div className="progress-track">
+                <div
+                  className={`progress-fill ${newsPct === 100 ? 'complete' : ''}`}
+                  style={{ width: `${newsPct}%` }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

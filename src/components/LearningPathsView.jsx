@@ -6,7 +6,8 @@ import {
   Sparkles,
   CheckCircle2,
   HelpCircle,
-  Plus
+  Plus,
+  Radar
 } from 'lucide-react';
 import { LEARNING_PATHS } from '../data/curriculum.js';
 import TaskCard from './TaskCard.jsx';
@@ -14,6 +15,7 @@ import TaskCard from './TaskCard.jsx';
 export default function LearningPathsView({
   state,
   metrics,
+  newsExercises = [],
   onToggleTask,
   onUpdateNote,
   onAskAI,
@@ -45,7 +47,7 @@ export default function LearningPathsView({
   };
 
   const visiblePaths = useMemo(() => {
-    if (selectedPathId === 'custom') return [];
+    if (selectedPathId === 'custom' || selectedPathId === 'news') return [];
     const base =
       selectedPathId === 'all'
         ? LEARNING_PATHS
@@ -66,6 +68,16 @@ export default function LearningPathsView({
   const visibleCustomTasks = useMemo(
     () => state.customTasks.filter(matchesFilter),
     [state.customTasks, filter, normalizedQuery, state.completedTasks]
+  );
+
+  const newsDoneCount = useMemo(
+    () => newsExercises.filter((t) => state.completedTasks.includes(t.id)).length,
+    [newsExercises, state.completedTasks]
+  );
+
+  const visibleNewsExercises = useMemo(
+    () => newsExercises.filter(matchesFilter),
+    [newsExercises, filter, normalizedQuery, state.completedTasks]
   );
 
   return (
@@ -137,6 +149,21 @@ export default function LearningPathsView({
         })}
 
         <button
+          id="path-tab-news"
+          type="button"
+          role="tab"
+          aria-selected={selectedPathId === 'news'}
+          className={`path-tab-card ${selectedPathId === 'news' ? 'active' : ''}`}
+          onClick={() => setSelectedPathId('news')}
+        >
+          <div className="path-tab-top">
+            <span className="path-tab-title">News-Übungen</span>
+            <span className="tag tag-accent">{newsDoneCount}/{newsExercises.length}</span>
+          </div>
+          <span className="path-tab-meta">Automatisch aus Google-AI-Neuheiten erstellt</span>
+        </button>
+
+        <button
           id="path-tab-custom"
           type="button"
           role="tab"
@@ -146,9 +173,9 @@ export default function LearningPathsView({
         >
           <div className="path-tab-top">
             <span className="path-tab-title">Eigene Impulse</span>
-            <span className="tag tag-accent">{state.customTasks.length}</span>
+            <span className="tag tag-neutral">{state.customTasks.length}</span>
           </div>
-          <span className="path-tab-meta">Gespeicherte Vertiefungen & News-Übungen</span>
+          <span className="path-tab-meta">Deine gespeicherten Vertiefungen</span>
         </button>
       </div>
 
@@ -186,6 +213,49 @@ export default function LearningPathsView({
         </div>
       </div>
 
+      {selectedPathId === 'news' && (
+        <div className="modules-stack" style={{ marginBottom: 18 }}>
+          <section className="module-section" id="module-news-exercises">
+            <div className="module-header" style={{ cursor: 'default' }}>
+              <div className="module-header-info">
+                <div className="module-title-row">
+                  <Radar size={18} style={{ color: 'var(--accent)' }} />
+                  <h2 className="module-title">Aktuelle Übungen aus den News</h2>
+                  <span className="tag tag-accent">
+                    {newsDoneCount}/{newsExercises.length}
+                  </span>
+                </div>
+                <p className="module-subtitle">
+                  Direkt aus Google-AI-Neuheiten erstellte 10-Minuten-Übungen – für alle Nutzer sofort abhakbar, ganz ohne eigenen API-Key.
+                </p>
+              </div>
+            </div>
+            <div className="module-body">
+              {visibleNewsExercises.length === 0 ? (
+                <div className="empty-state">
+                  <Radar size={24} style={{ color: 'var(--accent)' }} />
+                  <p>Keine News-Übungen für diesen Filter gefunden. Probiere „Alle“ oder leere die Suche.</p>
+                </div>
+              ) : (
+                visibleNewsExercises.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    done={state.completedTasks.includes(task.id)}
+                    note={state.taskNotes[task.id]}
+                    onToggle={onToggleTask}
+                    onUpdateNote={onUpdateNote}
+                    onAskAI={onAskAI}
+                    onDeepDive={onDeepDive}
+                    onToast={onToast}
+                  />
+                ))
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+
       {(selectedPathId === 'custom' || (selectedPathId === 'all' && visibleCustomTasks.length > 0)) && (
         <div className="modules-stack" style={{ marginBottom: 18 }}>
           <section className="module-section">
@@ -197,7 +267,7 @@ export default function LearningPathsView({
                   <span className="tag tag-accent">{visibleCustomTasks.length}</span>
                 </div>
                 <p className="module-subtitle">
-                  Hier landen Bonus-Impulse, KI-generierte Folgeübungen und umgewandelte Neuheiten.
+                  Hier landen Bonus-Impulse, KI-generierte Folgeübungen und selbst angelegte Ideen.
                 </p>
               </div>
               <button
@@ -216,7 +286,7 @@ export default function LearningPathsView({
                   <Sparkles size={24} style={{ color: 'var(--accent)' }} />
                   <p>
                     Du hast noch keine eigenen Impulse gespeichert. Öffne bei einer Aufgabe{' '}
-                    <strong>„Vertiefen & Impulse“</strong> oder wandle eine <strong>Neuheit</strong> in eine 10-Minuten-Übung um!
+                    <strong>„Vertiefen & Impulse“</strong> oder erstelle oben rechts eine eigene Übung!
                   </p>
                 </div>
               ) : (
@@ -239,7 +309,7 @@ export default function LearningPathsView({
         </div>
       )}
 
-      {selectedPathId !== 'custom' && (
+      {selectedPathId !== 'custom' && selectedPathId !== 'news' && (
         <div className="modules-stack">
           {visiblePaths.length === 0 ? (
             <div className="empty-state">
