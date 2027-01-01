@@ -1,7 +1,15 @@
 {
-  "lastUpdated": "2027-01-01T09:14:17.116Z",
+  "lastUpdated": "2027-01-01T11:11:33.223Z",
   "sourceNote": "Kuratierte Highlights plus automatisch aufbereitete Google-AI-Neuheiten mit fertigen 10-Minuten-Übungen.",
-  "rejectedUrls": [],
+  "rejectedUrls": [
+    "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+    "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+    "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+    "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+  ],
   "items": [
     {
       "id": "curated-gemini-helium-2026",
@@ -32,6 +40,39 @@
           "whyItMatters": "Bisher musste man sich oft zwischen „schnell, aber oberflächlich“ und „schlau, aber langsam und teuer“ entscheiden. Gemini Helium schließt genau diese Lücke: Es erreicht die Qualität deutlich größerer Vorgängermodelle, erzeugt dabei aber über 40 % weniger Ausgabe-Tokens – das macht Antworten spürbar fixer und schont dein Kontingent.",
           "proTip": "Im Antigravity Orchestrator läuft Helium standardmäßig als schneller „Umsetzer“ im Hintergrund, während Gemini Neon das große Bild plant.",
           "goodToKnow": "Weil weniger Tokens verbraucht werden, kommst du sowohl in der App als auch im kostenlosen API-Free-Tier deutlich weiter bis zum nächsten Limit-Reset."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-products-and-pla-4489be778a",
+      "title": "6 Wege, wie Google-KI bei deinen Vorsätzen hilft",
+      "category": "Gemini",
+      "date": "2026-12-28",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Google zeigt sechs alltagstaugliche Tipps, wie der KI-Modus in der Suche, Search Live, Personal Intelligence und Google Flights dich bei deinen Neujahrsvorsätzen unterstützen. Statt nur gute Pläne zu fassen, kannst du damit Ideen sofort durchspielen, Reisen günstiger finden und konkrete nächste Schritte planen.",
+      "practiceIdeaDe": "Mach aus einem großen Jahresvorsatz in 10 Minuten einen realistischen Wochenplan, der wirklich in deinen Familienalltag passt.",
+      "exercise": {
+        "id": "news-ex-4489be778a",
+        "title": "10-Min-Übung: Vorsatz in einen Mini-Plan verwandeln",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Gemini App",
+        "toolUrl": "https://gemini.google.com/app",
+        "summary": "Du zerlegst einen typischen Vorsatz (z. B. mehr Bewegung, besser kochen oder ein Kurztrip) in kleine, machbare Schritte für die ersten zwei Wochen.",
+        "steps": [
+          "Suche dir einen einzigen Vorsatz aus, den du im Alltag oft verschiebst (z. B. abends frisch kochen, wieder öfter lesen oder endlich eine Familienreise planen).",
+          "Öffne die Gemini App (oder den KI-Modus in der Google Suche) und füge den Beispiel-Prompt ein. Ersetze die Angaben in den eckigen Klammern durch deine echten Wünsche und Zeitfenster.",
+          "Lass dir den ersten Entwurf sofort anpassen: Frag zum Beispiel nach einer noch kürzeren Variante für stressige Tage.",
+          "Speichere die drei wichtigsten Mini-Schritte in deinem Kalender oder als Notiz ab, damit es nicht bei einer guten Idee bleibt."
+        ],
+        "examplePrompt": "Ich möchte mir für dieses Jahr einen realistischen Vorsatz vornehmen: [z. B. zweimal pro Woche gesund und familienfreundlich kochen / dreimal pro Woche 20 Minuten rausgehen / einen Wochenendtrip unter 300 Euro planen]. Ich habe unter der Woche jeweils höchstens [30 Minuten] Zeit. Erstelle mir einen alltagstauglichen Plan für die ersten 14 Tage mit sehr kleinen, konkreten Schritten, einem Plan B für stressige Tage und einer kurzen Checkliste für die Vorbereitung.",
+        "background": {
+          "whyItMatters": "Viele gute Vorsätze scheitern nicht an der Motivation, sondern daran, dass sie zu groß und unkonkret bleiben. Moderne KI-Funktionen in der Suche und in Gemini helfen genau hier, indem sie Ideen sofort auf deine persönliche Situation herunterbrechen und Rückfragen zulassen. Mit Tools wie Search Live oder Google Flights lassen sich außerdem Infos aus dem Alltag – etwa passende Reiseziele oder Inspirationen vor Ort – direkt verknüpfen. So wird aus einem vagen Wunsch ein konkreter nächster Schritt.",
+          "proTip": "Starte lieber mit zu kleinen Schritten als mit einem perfekten Jahresplan – und nenne der KI immer deine echten Engpässe (z. B. wenig Zeit, Budget, Kinder oder Schichtdienst). Häufiger Fehler: Alles auf einmal planen wollen, statt erst einen Vorsatz zwei Wochen lang stabil auszuprobieren.",
+          "goodToKnow": "Die Grundübung funktioniert kostenlos in der Gemini App. Einzelne im Blog genannte Suchfunktionen wie der KI-Modus, Search Live oder Personal Intelligence werden je nach Region und Konto schrittweise ausgerollt; prüfe bei personalisierten Funktionen außerdem in den Einstellungen, welche Daten verknüpft werden dürfen."
         }
       }
     },
@@ -68,6 +109,39 @@
       }
     },
     {
+      "id": "rss-blog-google-products-and-pla-839530fbda",
+      "title": "Neue Google Finance App für iOS mit KI-Einblicken",
+      "category": "Abo & Extras",
+      "date": "2026-12-17",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "Google hat die neue Google Finance App für iOS veröffentlicht. Sie bietet Marktdaten in Echtzeit, eine übersichtliche Portfolio-Beobachtung und sofortige KI-Einblicke. So lassen sich Kursbewegungen und Finanznachrichten im Alltag schneller nachvollziehen.",
+      "practiceIdeaDe": "Lege in 10 Minuten eine kleine Test-Beobachtungsliste an und lass dir eine aktuelle Kursbewegung leicht verständlich erklären.",
+      "exercise": {
+        "id": "news-ex-839530fbda",
+        "title": "10-Min-Übung: Marktnachrichten mit KI verständlich einordnen",
+        "durationMin": 10,
+        "tier": "free",
+        "toolName": "Google Finance",
+        "toolUrl": "https://www.google.com/finance/",
+        "summary": "Du verfolgst exemplarisch ein bekanntes Unternehmen oder einen Welt-Index und nutzt KI-Zusammenfassungen, um die Gründe hinter aktuellen Kursbewegungen besser zu verstehen.",
+        "steps": [
+          "Lade die neue Google Finance App im iOS App Store herunter (oder öffne alternativ Google Finance im Browser, falls du Android oder einen Computer nutzt) und suche nach einem großen Index wie dem DAX oder einem bekannten Unternehmen.",
+          "Füge zwei bis drei Werte zu deiner persönlichen Beobachtungsliste hinzu, um die Übersicht und die Echtzeitdaten kennenzulernen.",
+          "Öffne einen der Werte und lies dir die zugehörigen KI-Einblicke beziehungsweise aktuellen Nachrichten-Zusammenfassungen durch.",
+          "Kopiere eine Schlagzeile oder kurze Kursbeschreibung und lass sie dir in Gemini mit dem Beispiel-Prompt in einfachen Worten erklären."
+        ],
+        "examplePrompt": "Erkläre mir in einfacher Alltagssprache und ohne Fachbegriffe, was diese Finanznachricht für ein Unternehmen bedeutet. Nenne 2 mögliche Chancen, 2 Risiken und erkläre den wichtigsten Fachbegriff kurz wie für Einsteiger: [Nachricht oder kurze Zusammenfassung einfügen]",
+        "background": {
+          "whyItMatters": "Finanzmeldungen sind oft mit Fachbegriffen überladen und verteilen sich auf viele Quellen. Die Kombination aus Echtzeitdaten und KI-Einblicken bündelt aktuelle Informationen direkt am jeweiligen Wertpapier oder Index. So müssen Einsteiger nicht erst mehrere Artikel vergleichen, um einen ersten Überblick zu gewinnen. Gerade für Familien, die sich in Ruhe mit Wirtschaft oder ETF-Sparen beschäftigen möchten, senkt das die Einstiegshürde.",
+          "proTip": "Lege zunächst nur eine reine Beobachtungsliste mit Beispielwerten an, statt echte Kontodaten zu verbinden. Lass dir bei jeder KI-Zusammenfassung außerdem gezielt erklären, was ein Fakt aus dem Artikel ist und was nur eine Einschätzung oder Prognose.",
+          "goodToKnow": "Die App richtet sich an iOS-Nutzer; einzelne Funktionen können je nach Land zeitversetzt verfügbar sein. KI-Einblicke ersetzen keine persönliche Finanzberatung, und Börsennachrichten können fehlerhaft oder unvollständig zusammengefasst werden."
+        }
+      }
+    },
+    {
       "id": "curated-gemini-4-argon-2026",
       "title": "Gemini 4 Argon rollt in der Gemini App für AI Pro & Ultra aus",
       "category": "Gemini",
@@ -96,6 +170,39 @@
           "whyItMatters": "Stärkere Denkmodelle nehmen sich bei schwierigen Fragen mehr Zeit für Zwischenschritte, Gegenargumente und Struktur. Gleichzeitig markiert die Umstellung von „Gems“ auf „Skills“ einen größeren Trend: Wiederkehrende KI-Helfer sollen künftig nicht nur in einem einzelnen Chat, sondern flexibler über verschiedene Aufgaben hinweg funktionieren.",
           "proTip": "Nutze das stärkere Denkmodell gezielt für Entscheidungen, Vergleiche und Planung – für eine kurze Rechtschreibkorrektur oder Rezept-Idee reicht das schnelle Standardmodell völlig aus.",
           "goodToKnow": "Bestehende Gems gehen laut Google nicht verloren, sondern werden automatisch in das neue Skills-System überführt."
+        }
+      }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-cfa097ca47",
+      "title": "Kreativer Agent in Google Flow erstellt Videos aus Briefings",
+      "category": "Bild & Video",
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "curated": false,
+      "aiEnriched": true,
+      "summaryDe": "In Google Flow startet ein neuer kreativer KI-Agent als experimentelle Vorschau. Er verwandelt kurze Text-Briefings an einem einzigen Ort Schritt für Schritt in fertige Videos mit mehreren aufeinander abgestimmten Einstellungen. Für kleine Erklärclips, Einladungen oder Familien-Projekte spart das mühsames Einzel-Generieren und Zusammensetzen.",
+      "practiceIdeaDe": "Entwirf in 10 Minuten ein klares Video-Briefing mit drei zusammenhängenden Szenen – zum Beispiel für eine Einladung zum Spieleabend oder einen kurzen Ausflugsclip.",
+      "exercise": {
+        "id": "news-ex-cfa097ca47",
+        "title": "10-Min-Übung: Dein erstes Video-Briefing für mehrere Szenen",
+        "durationMin": 10,
+        "tier": "pro",
+        "toolName": "Google Flow",
+        "toolUrl": "https://labs.google/fx/tools/flow",
+        "summary": "Du formulierst ein kurzes, strukturiertes Video-Briefing mit Stil, Stimmung und drei Einstellungen, damit ein KI-Agent daraus eine stimmige Mini-Geschichte planen oder erstellen kann.",
+        "steps": [
+          "Überlege dir ein kleines Alltags-Thema für einen 15-sekündigen Clip (etwa eine Geburtstagseinladung, ein Backvideo oder ein ruhiger Rückblick auf das Wochenende).",
+          "Kopiere den Beispiel-Prompt unten in Google Flow (oder zum Vorbereiten in die Gemini App) und passe Thema, Stil und Schlusstext an deine Idee an.",
+          "Prüfe das Ergebnis kritisch: Passen Lichtstimmung, Kamerabewegung und Übergänge von Szene 1 bis Szene 3 zusammen?",
+          "Bitte die KI anschließend um genau eine gezielte Anpassung – zum Beispiel ruhigeres Tempo oder wärmere Farben – und speichere dein fertiges Mini-Storyboard ab."
+        ],
+        "examplePrompt": "Erstelle ein Video-Briefing für einen 15-sekündigen Clip im warmen, ruhigen Stil ohne Hektik. Thema: Ein gemütlicher Familien-Spieleabend zu Hause. Bitte plane genau 3 zusammenhängende Einstellungen: 1. Nahaufnahme von Händen, die Spielsteine auf einem Holztisch aufstellen, warmes Lampenlicht. 2. Mittelweite Einstellung, lachende Silhouetten am Tisch mit Tassen Tee im Hintergrund. 3. Ruhiger Schwenk von oben über das bunte Spielbrett mit Platz für eine kurze Texteinblendung am Ende: 'Samstag, 18 Uhr bei uns!'. Nenne zu jeder Einstellung Kamerabewegung, Dauer (je 5 Sekunden), Bildstimmung und passende leise Hintergrundmusik.",
+        "background": {
+          "whyItMatters": "Bisher musste man bei KI-Videos oft jede Szene einzeln beschreiben, neu erzeugen und am Ende selbst aneinanderreihen. Ein kreativer Agent arbeitet dagegen eher wie ein Regie-Assistent: Er liest ein gesamtes Briefing, behält den roten Faden im Blick und stimmt mehrere Einstellungen aufeinander ab. Dadurch wirken die einzelnen Szenen weniger zufällig und ergeben schneller eine kleine Geschichte. Gerade für Einsteiger sinkt so die Hürde, eigene Video-Ideen ohne komplizierte Schnittsoftware umzusetzen.",
+          "proTip": "Nenne im Briefing immer drei feste Ankerpunkte: eine einheitliche Licht- und Bildstimmung, die konkrete Handlung pro Einstellung und die gewünschte Dauer. Vermeide schwammige Begriffe wie 'schön' oder 'cool' – sie führen häufig zu unruhigen Stilbrüchen zwischen den Szenen.",
+          "goodToKnow": "Die neue Agenten-Funktion in Google Flow startet zunächst als experimentelle Vorschau für Google AI Ultra und kann sich in Verfügbarkeit und Ergebnissen noch verändern. Das Formulieren und Testen strukturierter Video-Briefings lässt sich aber jederzeit auch ohne Aufpreis im normalen Gemini üben; lade dabei keine persönlichen Fotos anderer Personen ohne deren Einverständnis hoch."
         }
       }
     },
@@ -292,126 +399,6 @@
       }
     },
     {
-      "id": "rss-blog-google-innovation-and-a-17a126bdef",
-      "title": "60 of our biggest announcements in 2026",
-      "category": "Gemini",
-      "date": "2026-12-29",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-products-and-pla-4489be778a",
-      "title": "6 ways to stick to your 2027 resolutions with Search",
-      "category": "Gemini",
-      "date": "2026-12-28",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-5bc965fbf3",
-      "title": "How we got Gemini back to the frontier",
-      "category": "Gemini",
-      "date": "2026-12-22",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-9b20e67900",
-      "title": "Bringing real-time security oversight to AI agents",
-      "category": "Gemini",
-      "date": "2026-12-22",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-2311d667b1",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "category": "Wissen & Notebook",
-      "date": "2026-12-18",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-products-and-pla-839530fbda",
-      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
-      "category": "Gemini",
-      "date": "2026-12-17",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-9536f9f14d",
-      "title": "What artists taught us about creative tools in 2026",
-      "category": "Bild & Video",
-      "date": "2026-12-17",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-company-news-out-538edcf4a3",
-      "title": "A new fund to help scientists validate AI-generated ideas",
-      "category": "Wissen & Notebook",
-      "date": "2026-12-17",
-      "source": "Google DeepMind Blog",
-      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "We're launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-49d14c1f92",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "category": "Gemini",
-      "date": "2026-12-16",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
-      "id": "rss-blog-google-innovation-and-a-cfa097ca47",
-      "title": "A more helpful creative agent in Google Flow",
-      "category": "Wissen & Notebook",
-      "date": "2026-12-15",
-      "source": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "curated": false,
-      "aiEnriched": false,
-      "summaryDe": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
-      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
-    },
-    {
       "id": "rss-blog-google-innovation-and-a-a4534d5435",
       "title": "How scientists really use AI, according to new data",
       "category": "Wissen & Notebook",
@@ -481,6 +468,66 @@
       "curated": false,
       "aiEnriched": false,
       "summaryDe": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-9223245df5",
+      "title": "These organizations are applying AI to climate and nature solutions",
+      "category": "Gemini",
+      "date": "2026-12-10",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "From cutting fertilizer use to tracking mangroves, 16 Asia-Pacific teams share climate and nature tools at Google DeepMind Demo Day.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-ede7fc8631",
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "category": "Abo & Extras",
+      "date": "2026-12-09",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-5ac9c6300c",
+      "title": "Google DeepMind and Cancer Research UK are launching a new fellowship for data science.",
+      "category": "Wissen & Notebook",
+      "date": "2026-12-09",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google DeepMind and Cancer Research UK launch a data science fellowship to build agentic AI tools for cancer research. Get the details.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-279f7439f9",
+      "title": "Introducing Nano Banana 3 and a fresh new image experience in Gemini",
+      "category": "Bild & Video",
+      "date": "2026-12-08",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Announcing Nano Banana 3 in the Gemini app, bringing style packs and precision editing controls to your visual workflows.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-be4a6b22ba",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "category": "Gemini",
+      "date": "2026-12-07",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
       "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
     }
   ]
