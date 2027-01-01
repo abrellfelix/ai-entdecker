@@ -7,9 +7,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_FILE = path.resolve(__dirname, '../public/data/updates.json');
 const MAX_ITEMS = 25;
 const MAX_REJECTED = 150;
-const MAX_AI_PER_RUN = 12;
-const AI_BATCH_SIZE = 4;
-const AI_BATCH_DELAY_MS = 2000;
+const MAX_AI_PER_RUN = 10;
+const AI_BATCH_SIZE = 2;
+const AI_BATCH_DELAY_MS = 1500;
 
 const GEMINI_MODELS = ['gemini-helium', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
 const MISTRAL_MODEL = 'mistral-small-latest';
@@ -309,7 +309,12 @@ function buildEnrichmentPrompt(batch) {
     '    "toolUrl": "https://gemini.google.com/app",',
     '    "summary": "1-2 Sätze, was du in dieser Übung konkret erreichst.",',
     '    "steps": ["Schritt 1 ...", "Schritt 2 ...", "Schritt 3 ..."],',
-    '    "examplePrompt": "Ein fertiger, sofort kopierbarer deutscher Prompt zum Ausprobieren."',
+    '    "examplePrompt": "Ein fertiger, sofort kopierbarer deutscher Prompt zum Ausprobieren.",',
+    '    "background": {',
+    '      "whyItMatters": "3-4 verständliche Sätze, was technisch/methodisch dahintersteckt und warum das im Alltag hilft.",',
+    '      "proTip": "1-2 konkrete Praxis-Kniffe oder häufige Fehler, die man so vermeidet.",',
+    '      "goodToKnow": "1-2 Sätze Einordnung zu Datenschutz, Grenzen, Kosten oder Abgrenzung."',
+    '    }',
     '  }',
     '}',
     '',
@@ -349,7 +354,7 @@ async function callGeminiForBatch(prompt, apiKey) {
             }
           })
         },
-        30000
+        90000
       );
       const data = JSON.parse(raw);
       const text = (data?.candidates?.[0]?.content?.parts || [])
@@ -364,7 +369,8 @@ async function callGeminiForBatch(prompt, apiKey) {
     } catch (err) {
       lastError = err;
       const status = err.status || 0;
-      if (status === 404 || status === 429 || status === 400 || status >= 500) {
+      const isTimeout = err.name === 'AbortError' || /abort|timeout/i.test(err.message || '');
+      if (isTimeout || status === 404 || status === 429 || status === 400 || status >= 500) {
         console.warn(`[warn] Gemini Modell ${model} nicht nutzbar (${err.message}), versuche Fallback...`);
         continue;
       }
@@ -395,7 +401,7 @@ async function callMistralForBatch(prompt, apiKey) {
         ]
       })
     },
-    30000
+    60000
   );
   const data = JSON.parse(raw);
   const text = data?.choices?.[0]?.message?.content?.trim();
@@ -419,6 +425,16 @@ function normalizeEnrichedExercise(rawEx, item) {
       ? rawEx.toolUrl.trim()
       : item.url || 'https://gemini.google.com/app';
 
+  const rawBg = rawEx?.background;
+  const background =
+    rawBg && typeof rawBg === 'object' && String(rawBg.whyItMatters || '').trim()
+      ? {
+          whyItMatters: String(rawBg.whyItMatters).trim(),
+          proTip: String(rawBg.proTip || '').trim(),
+          goodToKnow: String(rawBg.goodToKnow || '').trim()
+        }
+      : null;
+
   return {
     id: stableId,
     title: String(rawEx?.title || `10-Min-Übung: ${item.title}`).trim().slice(0, 120),
@@ -429,7 +445,8 @@ function normalizeEnrichedExercise(rawEx, item) {
     toolUrl: safeUrl,
     summary: String(rawEx?.summary || item.practiceIdeaDe || item.summaryDe).trim(),
     steps,
-    examplePrompt: String(rawEx?.examplePrompt || '').trim()
+    examplePrompt: String(rawEx?.examplePrompt || '').trim(),
+    ...(background ? { background } : {})
   };
 }
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Radar,
   ExternalLink,
   Sparkles,
@@ -39,6 +40,7 @@ export default function UpdatesRadarView({
   const [loadingId, setLoadingId] = useState(null);
   const [savedIds, setSavedIds] = useState({});
   const [expandedExIds, setExpandedExIds] = useState({});
+  const [expandedBgIds, setExpandedBgIds] = useState({});
 
   const items = updatesData?.items || [];
   const unreadItems = items.filter((item) => !seenUpdateIds.includes(item.id));
@@ -246,36 +248,87 @@ export default function UpdatesRadarView({
               {ex ? (
                 <div className="update-practice-box" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8
-                    }}
+                    className="update-practice-trigger"
+                    onClick={() => toggleExerciseOpen(item)}
                   >
-                    <strong style={{ marginBottom: 0 }}>{ex.title}</strong>
-                    <button
-                      id={`toggle-update-ex-${item.id}`}
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      style={{ minHeight: 28, padding: '2px 6px' }}
-                      onClick={() => toggleExerciseOpen(item)}
-                      aria-expanded={isExOpen}
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 8
+                      }}
                     >
-                      {isExOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                      {isExOpen ? 'Zuklappen' : 'Anleitung'}
-                    </button>
-                  </div>
-
-                  {!isExOpen && (
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                      <Clock size={13} style={{ flexShrink: 0, marginTop: 3 }} />
-                      <span>{ex.summary || item.practiceIdeaDe}</span>
+                      <strong style={{ marginBottom: 0 }}>{ex.title}</strong>
+                      <button
+                        id={`toggle-update-ex-${item.id}`}
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        style={{ minHeight: 28, padding: '2px 6px' }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleExerciseOpen(item);
+                        }}
+                        aria-expanded={isExOpen}
+                      >
+                        {isExOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                        {isExOpen ? 'Zuklappen' : 'Anleitung'}
+                      </button>
                     </div>
-                  )}
+
+                    {!isExOpen && (
+                      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 4 }}>
+                        <Clock size={13} style={{ flexShrink: 0, marginTop: 3 }} />
+                        <span>{ex.summary || item.practiceIdeaDe}</span>
+                      </div>
+                    )}
+                  </div>
 
                   {isExOpen && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      {ex.background && ex.background.whyItMatters && (
+                        <div className="background-box background-box-compact">
+                          <button
+                            id={`update-bg-toggle-${item.id}`}
+                            type="button"
+                            className="background-toggle-btn"
+                            onClick={() =>
+                              setExpandedBgIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                            }
+                            aria-expanded={Boolean(expandedBgIds[item.id])}
+                          >
+                            <span className="background-toggle-label">
+                              <BookOpen size={14} />
+                              Hintergrundwissen lesen
+                            </span>
+                            {expandedBgIds[item.id] ? (
+                              <ChevronUp size={15} />
+                            ) : (
+                              <ChevronDown size={15} />
+                            )}
+                          </button>
+                          {expandedBgIds[item.id] && (
+                            <div className="background-panel">
+                              <div className="background-block">
+                                <strong>Warum das wichtig ist</strong>
+                                <p>{ex.background.whyItMatters}</p>
+                              </div>
+                              {ex.background.proTip && (
+                                <div className="background-block">
+                                  <strong>Praxis-Tipp</strong>
+                                  <p>{ex.background.proTip}</p>
+                                </div>
+                              )}
+                              {ex.background.goodToKnow && (
+                                <div className="background-block">
+                                  <strong>Gut zu wissen</strong>
+                                  <p>{ex.background.goodToKnow}</p>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
                       {ex.steps && ex.steps.length > 0 && (
                         <ol className="task-steps" style={{ fontSize: '0.82rem', paddingLeft: 18 }}>
                           {ex.steps.map((s, idx) => (

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  BookOpen,
   Check,
   Clock,
   ChevronDown,
@@ -25,26 +26,41 @@ export default function TaskCard({
   onToast
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [showBackground, setShowBackground] = useState(false);
 
   const handleCopyPrompt = async () => {
     const ok = await copyToClipboard(task.examplePrompt);
     onToast(ok ? 'Beispiel-Prompt kopiert!' : 'Bitte Prompt manuell markieren.');
   };
 
+  const hasBackground = Boolean(task.background && task.background.whyItMatters);
   const hasDetails =
+    hasBackground ||
     (task.steps && task.steps.length > 0) ||
     Boolean(task.examplePrompt) ||
     Boolean(note) ||
     !task.sourceLabel;
 
+  const handleCardHeaderClick = () => {
+    if (hasDetails) {
+      setExpanded((prev) => !prev);
+    }
+  };
+
   return (
     <article className={`task-card ${done ? 'done' : ''}`} id={`card-${task.id}`}>
-      <div className="task-top-row">
+      <div
+        className={`task-top-row ${hasDetails ? 'clickable' : ''}`}
+        onClick={handleCardHeaderClick}
+      >
         <button
           id={`check-${task.id}`}
           type="button"
           className={`task-check-btn ${done ? 'checked' : ''}`}
-          onClick={() => onToggle(task.id)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggle(task.id);
+          }}
           aria-pressed={done}
           aria-label={done ? `${task.title} als offen markieren` : `${task.title} abhaken`}
         >
@@ -53,13 +69,7 @@ export default function TaskCard({
 
         <div className="task-main">
           <div className="task-title-row">
-            <button
-              type="button"
-              className="task-title"
-              onClick={() => setExpanded((prev) => !prev)}
-            >
-              {task.title}
-            </button>
+            <span className="task-title">{task.title}</span>
           </div>
 
           {task.summary && <p className="task-summary">{task.summary}</p>}
@@ -89,7 +99,10 @@ export default function TaskCard({
           id={`expand-${task.id}`}
           type="button"
           className="task-expand-btn"
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setExpanded((prev) => !prev);
+          }}
           aria-expanded={expanded}
           aria-label={expanded ? 'Details schließen' : 'Details öffnen'}
         >
@@ -99,6 +112,45 @@ export default function TaskCard({
 
       {expanded && hasDetails && (
         <div className="task-details">
+          {hasBackground && (
+            <div className="background-box">
+              <button
+                id={`bg-toggle-${task.id}`}
+                type="button"
+                className="background-toggle-btn"
+                onClick={() => setShowBackground((prev) => !prev)}
+                aria-expanded={showBackground}
+              >
+                <span className="background-toggle-label">
+                  <BookOpen size={16} />
+                  Hintergrundwissen: Was steckt dahinter?
+                </span>
+                {showBackground ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+              </button>
+
+              {showBackground && (
+                <div className="background-panel" id={`bg-panel-${task.id}`}>
+                  <div className="background-block">
+                    <strong>Warum das wichtig ist</strong>
+                    <p>{task.background.whyItMatters}</p>
+                  </div>
+                  {task.background.proTip && (
+                    <div className="background-block">
+                      <strong>Praxis-Tipp</strong>
+                      <p>{task.background.proTip}</p>
+                    </div>
+                  )}
+                  {task.background.goodToKnow && (
+                    <div className="background-block">
+                      <strong>Gut zu wissen</strong>
+                      <p>{task.background.goodToKnow}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {task.steps && task.steps.length > 0 && (
             <div>
               <div className="form-label" style={{ marginBottom: 6 }}>

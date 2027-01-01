@@ -27,7 +27,12 @@
           "Stelle eine konkrete Aufgabe (z. B. Wochenplan, Zusammenfassung oder kleines Web-Feature) mit dem schnellen Standardmodell bzw. Orchestrator (Neon + Helium).",
           "Achte auf Tempo und Struktur der Antwort – und prüfe in Antigravity unter Einstellungen → Usage deinen geringen Kontingent-Verbrauch."
         ],
-        "examplePrompt": "Erstelle mir eine übersichtliche 7-Tage-Checkliste für einen aufgeräumten Schreibtisch (max. 10 Minuten täglich) als kompakte Tabelle mit Spalten für Tag, Aufgabe und Zeitbedarf."
+        "examplePrompt": "Erstelle mir eine übersichtliche 7-Tage-Checkliste für einen aufgeräumten Schreibtisch (max. 10 Minuten täglich) als kompakte Tabelle mit Spalten für Tag, Aufgabe und Zeitbedarf.",
+        "background": {
+          "whyItMatters": "Bisher musste man sich oft zwischen „schnell, aber oberflächlich“ und „schlau, aber langsam und teuer“ entscheiden. Gemini Helium schließt genau diese Lücke: Es erreicht die Qualität deutlich größerer Vorgängermodelle, erzeugt dabei aber über 40 % weniger Ausgabe-Tokens – das macht Antworten spürbar fixer und schont dein Kontingent.",
+          "proTip": "Im Antigravity Orchestrator läuft Helium standardmäßig als schneller „Umsetzer“ im Hintergrund, während Gemini Neon das große Bild plant.",
+          "goodToKnow": "Weil weniger Tokens verbraucht werden, kommst du sowohl in der App als auch im kostenlosen API-Free-Tier deutlich weiter bis zum nächsten Limit-Reset."
+        }
       }
     },
     {
@@ -54,7 +59,12 @@
           "Wähle 1–2 Tipps, die dir im Alltag wirklich Zeit sparen, und probiere den passenden Prompt sofort auf Deutsch in Gemini aus.",
           "Notiere dir deinen Favoriten hier unten im Notizfeld, damit du ihn jederzeit griffbereit hast."
         ],
-        "examplePrompt": "Ich möchte Google Gemini besser im Alltag nutzen (Haushalt, Familie, Organisation). Gib mir 5 konkrete, überraschende Prompt-Ideen, die ich heute in 5 Minuten testen kann."
+        "examplePrompt": "Ich möchte Google Gemini besser im Alltag nutzen (Haushalt, Familie, Organisation). Gib mir 5 konkrete, überraschende Prompt-Ideen, die ich heute in 5 Minuten testen kann.",
+        "background": {
+          "whyItMatters": "Die meisten Menschen nutzen nur etwa 10 % der Möglichkeiten einer modernen KI – einfach weil einem im Alltag die passenden Fragen gar nicht einfallen. Konkrete Beispiel-Sammlungen wirken wie ein Ideen-Katalysator und zeigen sofort Muster, die man auf eigene Situationen übertragen kann.",
+          "proTip": "Kopiere keinen Tipp blind, sondern tausche immer 2 Wörter gegen deine eigene Lebenssituation aus (z. B. deinen Urlaubsort, deinen Beruf oder dein Hobby).",
+          "goodToKnow": "Der Originalbeitrag ist auf Englisch – lass ihn dir bei Bedarf einfach kurz von Gemini in deine persönlichen Top-5 auf Deutsch herunterbrechen."
+        }
       }
     },
     {
@@ -81,7 +91,12 @@
           "Stelle eine etwas kniffligere Abwägungsfrage (z. B. Urlaubs- oder Kaufvergleich) einmal dem Standardmodell und einmal der tieferen Denk-Option.",
           "Öffne die Seitenleiste und prüfe deine bestehenden Gems / Skills – lege bei Bedarf einen kurzen Alltags-Helfer neu an."
         ],
-        "examplePrompt": "Vergleiche nüchtern und fair die Vor- und Nachteile von: (A) E-Bike kaufen vs. (B) Jobrad-Leasing in Deutschland. Berücksichtige Kosten, Wartung, Versicherung und Diebstahlschutz in einer übersichtlichen Tabelle."
+        "examplePrompt": "Vergleiche nüchtern und fair die Vor- und Nachteile von: (A) E-Bike kaufen vs. (B) Jobrad-Leasing in Deutschland. Berücksichtige Kosten, Wartung, Versicherung und Diebstahlschutz in einer übersichtlichen Tabelle.",
+        "background": {
+          "whyItMatters": "Stärkere Denkmodelle nehmen sich bei schwierigen Fragen mehr Zeit für Zwischenschritte, Gegenargumente und Struktur. Gleichzeitig markiert die Umstellung von „Gems“ auf „Skills“ einen größeren Trend: Wiederkehrende KI-Helfer sollen künftig nicht nur in einem einzelnen Chat, sondern flexibler über verschiedene Aufgaben hinweg funktionieren.",
+          "proTip": "Nutze das stärkere Denkmodell gezielt für Entscheidungen, Vergleiche und Planung – für eine kurze Rechtschreibkorrektur oder Rezept-Idee reicht das schnelle Standardmodell völlig aus.",
+          "goodToKnow": "Bestehende Gems gehen laut Google nicht verloren, sondern werden automatisch in das neue Skills-System überführt."
+        }
       }
     },
     {
@@ -108,7 +123,12 @@
           "Füge den Beispiel-Prompt ein (oder passe das Thema an dein eigenes Hobby an) und lass dir das Bild erstellen.",
           "Schreibe danach im selben Chat eine gezielte Änderung, z. B. „Ändere den Hintergrund auf warmes Dunkelgrün, behalte Icons und deutschen Text exakt bei.“"
         ],
-        "examplePrompt": "Erstelle eine moderne, klare deutsche Infografik im Querformat: „5 Tipps für bessere Handyfotos im Alltag“ mit schlichten Icons, warmen Cremetönen, Petrol-Akzenten und sauber lesbarer deutscher Schrift."
+        "examplePrompt": "Erstelle eine moderne, klare deutsche Infografik im Querformat: „5 Tipps für bessere Handyfotos im Alltag“ mit schlichten Icons, warmen Cremetönen, Petrol-Akzenten und sauber lesbarer deutscher Schrift.",
+        "background": {
+          "whyItMatters": "Lange Zeit waren KI-Bilder vor allem hübsch, aber im Alltag kaum direkt einsetzbar, weil Schriften verzerrt waren und kleine Änderungen das ganze Bild zerstörten. Nano Banana 3 adressiert genau diese Praxishürden mit sauberem Text-Rendering, Ebenen-Steuerung und konsistenter Bearbeitung über mehrere Schritte.",
+          "proTip": "Arbeite nach dem Prinzip „erst Komposition, dann Text, dann Feinschliff“. So lassen sich selbst komplexe Infografiken Schritt für Schritt perfektionieren.",
+          "goodToKnow": "Im Google-AI-Pro-Tarif kannst du bis zu 10 Varianten parallel anstoßen, was beim Ausprobieren von Farb- und Stilideen enorm Zeit spart."
+        }
       }
     },
     {
@@ -135,7 +155,12 @@
           "Sieh dir 2 kurze Demo-Beispiele an, wie aus einem Text oder Bild eine begehbare Welt mit Klang entsteht.",
           "Wenn du neugierig bist, setze dich mit deinem Google-AI-Pro-Konto kostenlos auf die Warteliste."
         ],
-        "examplePrompt": "Erkläre mir in 4 einfachen Sätzen ohne Fachbegriffe, was der Unterschied zwischen einem KI-Video (wie Veo) und einem interaktiven Weltmodell (wie Genie 4) ist."
+        "examplePrompt": "Erkläre mir in 4 einfachen Sätzen ohne Fachbegriffe, was der Unterschied zwischen einem KI-Video (wie Veo) und einem interaktiven Weltmodell (wie Genie 4) ist.",
+        "background": {
+          "whyItMatters": "Klassische KI-Videos sind fertig gerenderte Filme, die man nur anschauen kann. Weltmodelle wie Genie 4 berechnen eine Umgebung hingegen Bild für Bild live neu – passend zu deiner Steuerung, mit realistischerer Physik und eigenem Umgebungs-Sound. Das gilt als wichtiger Baustein für Spiele-Prototypen, Simulationen und Film-Vorplanung.",
+          "proTip": "Betrachte Weltmodelle aktuell als spannendes Experimentierfeld: Sie bleiben meist wenige Minuten am Stück konsistent, zeigen aber eindrucksvoll, wohin die Reise geht.",
+          "goodToKnow": "Google AI Pro öffnet dir den Zugang zur Warteliste von Project Genie; die sofortige volle Nutzung startet häufig zuerst bei Google AI Ultra und wird schrittweise ausgeweitet."
+        }
       }
     },
     {
@@ -162,7 +187,12 @@
           "Füge 2 Quellen hinzu (PDF-Datei, Webseite oder YouTube-Erklärvideo).",
           "Öffne rechts das Studio-Panel und teste einmal „Mind Map“ und einmal „Audio Overview“ (auf Deutsch)."
         ],
-        "examplePrompt": "Fasse mir die 5 wichtigsten Aussagen aus allen Quellen verständlich zusammen und erstelle daraus eine kurze Checkliste, was ich zuerst umsetzen sollte."
+        "examplePrompt": "Fasse mir die 5 wichtigsten Aussagen aus allen Quellen verständlich zusammen und erstelle daraus eine kurze Checkliste, was ich zuerst umsetzen sollte.",
+        "background": {
+          "whyItMatters": "Die Umbenennung von NotebookLM zu Gemini Notebook zeigt, wie eng das Produkt inzwischen ins Gemini-Ökosystem integriert ist. Aus einem simplen „Frag-dein-PDF“-Tool ist ein komplettes Lern- und Analyse-Studio geworden – von gesprochenen Podcasts über erzählte Erklärvideos bis zu Tabellen, Mind Maps und exportierbaren Folien.",
+          "proTip": "Teste für trockene Sachtexte unbedingt den Vergleich zwischen Mind Map (schnelle Struktur in 10 Sekunden) und Audio Overview (tiefes Verstehen beim Spazierengehen).",
+          "goodToKnow": "Die neue sichere Code-Ausführung für Zahlenanalysen und Diagramme direkt aus deinen Quellen wird schrittweise für Pro-Nutzer im Web ausgerollt."
+        }
       }
     },
     {
@@ -189,7 +219,12 @@
           "Öffne youtube.com/paid_memberships und prüfe, ob YouTube Premium Lite aktiv ist.",
           "Falls du Google-Home-Geräte besitzt: schau in der Google Home App unter „Google One-Bundles“ nach Home Premium Standard."
         ],
-        "examplePrompt": "Erstelle mir eine kompakte Vergleichstabelle aller Vorteile im Google-AI-Pro-Abo und markiere deutlich, welche Vorteile mit meiner Familiengruppe teilbar sind."
+        "examplePrompt": "Erstelle mir eine kompakte Vergleichstabelle aller Vorteile im Google-AI-Pro-Abo und markiere deutlich, welche Vorteile mit meiner Familiengruppe teilbar sind.",
+        "background": {
+          "whyItMatters": "Rechnet man 5 TB Speicher, YouTube Premium Lite, Google Home Premium (Standard) und den erweiterten KI-Zugang einzeln zusammen, ist das Google-AI-Pro-Bundle oft günstiger als mehrere Einzelabos. Viele Nutzer lassen diese Zusatzvorteile aber ungenutzt, weil sie teilweise manuell geprüft oder erst nach dem Probemonat aktiv werden.",
+          "proTip": "Teile Google One in deiner Familiengruppe, wenn ihr ohnehin Drive- oder Foto-Speicher braucht – eure Inhalte bleiben dabei sauber voneinander getrennt.",
+          "goodToKnow": "YouTube Premium Lite greift erst nach Ende eines kostenlosen Probeabos und nur, wenn keine separate YouTube-Mitgliedschaft auf demselben Konto läuft."
+        }
       }
     },
     {
@@ -216,7 +251,12 @@
           "Starte einen neuen Chat mit `/grill-me` und einer kurzen Beschreibung deiner Idee.",
           "Beantworte die gezielten Rückfragen und schaue zu, wie aus einer groben Idee ein glasklarer Bauplan wird."
         ],
-        "examplePrompt": "/grill-me Ich möchte einen einfachen, hübschen Urlaubs-Packlisten-Generator als kleine Handy-Web-App bauen, den ich mit meiner Familie teilen kann."
+        "examplePrompt": "/grill-me Ich möchte einen einfachen, hübschen Urlaubs-Packlisten-Generator als kleine Handy-Web-App bauen, den ich mit meiner Familie teilen kann.",
+        "background": {
+          "whyItMatters": "Agentische Entwicklungsumgebungen wie Antigravity schreiben nicht bloß Code-Schnipsel, sondern planen, ändern mehrere Dateien, starten Server und testen im Browser. Mit dem Orchestrator lässt sich genau dieser Aufwand klug auf ein starkes Planer-Modell und ein effizientes Umsetzer-Modell verteilen – für hohe Zuverlässigkeit bei geringerem Kontingentverbrauch.",
+          "proTip": "Verbinde den Orchestrator mit einem kurzen `/grill-me` am Anfang jedes neuen Projekts: Du sparst Rückfragen, Nacharbeiten und Limit-Verbrauch gleichzeitig.",
+          "goodToKnow": "Auch zeitgesteuerte Aufgaben und Cloud Automations stehen im bezahlten Google-AI-Pro-Abo bereit, um Routine-Checks automatisch laufen zu lassen."
+        }
       }
     },
     {
@@ -243,7 +283,12 @@
           "Wähle den Modus „Frames to Video“ und lade ein ruhiges Landschafts-, Natur- oder Urlaubsfoto hoch.",
           "Beschreibe eine sanfte Bewegung plus Klang und generiere deinen ersten kurzen Clip."
         ],
-        "examplePrompt": "Sanfte, sehr ruhige Kamerafahrt nach vorn, leichtes Rascheln der Blätter im Wind, warmes goldenes Nachmittagslicht, leises Vogelzwitschern, realistische Filmoptik."
+        "examplePrompt": "Sanfte, sehr ruhige Kamerafahrt nach vorn, leichtes Rascheln der Blätter im Wind, warmes goldenes Nachmittagslicht, leises Vogelzwitschern, realistische Filmoptik.",
+        "background": {
+          "whyItMatters": "Die Zusammenlegung von Whisk und Flow vereinfacht deinen Kreativ-Workflow erheblich: Statt zwischen separaten Experimenten zu springen, bereitest du Bilder, Remixe, Referenz-Zutaten („Ingredients“) und fertige Videosequenzen mit Ton jetzt an einem einzigen Ort auf.",
+          "proTip": "Nutze die täglichen Gratis-Basiscredits zum groben Testen neuer Prompt-Ideen, bevor du deine 1.000 monatlichen Pro-Credits in längere oder feinere Szenen investierst.",
+          "goodToKnow": "Achte beim Teilen von KI-Videos darauf, dass ein SynthID-Wasserzeichen eingebettet ist – und stelle keine realen Personen ohne deren Einverständnis irreführend dar."
+        }
       }
     },
     {

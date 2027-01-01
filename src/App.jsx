@@ -39,7 +39,15 @@ const FALLBACK_UPDATES = {
           'Achte auf Tempo und Struktur der Antwort.'
         ],
         examplePrompt:
-          'Erstelle mir eine übersichtliche 7-Tage-Checkliste für einen aufgeräumten Schreibtisch (max. 10 Minuten täglich) als kompakte Tabelle.'
+          'Erstelle mir eine übersichtliche 7-Tage-Checkliste für einen aufgeräumten Schreibtisch (max. 10 Minuten täglich) als kompakte Tabelle.',
+        background: {
+          whyItMatters:
+            'Gemini Helium kombiniert die Qualität größerer Vorgängermodelle mit über 40 % weniger Ausgabe-Tokens – dadurch sind Antworten spürbar schneller und schonen dein Kontingent.',
+          proTip:
+            'Im Antigravity Orchestrator arbeitet Helium automatisch als schneller Umsetzer neben Gemini Neon.',
+          goodToKnow:
+            'Dank geringerem Verbrauch kommst du sowohl in der App als auch im kostenlosen API-Free-Tier weiter.'
+        }
       }
     }
   ]
@@ -116,6 +124,7 @@ export default function App() {
           summary: ex.summary || item.practiceIdeaDe || item.summaryDe,
           steps: Array.isArray(ex.steps) ? ex.steps : [],
           examplePrompt: ex.examplePrompt || '',
+          background: ex.background || null,
           sourceLabel: 'Aus Neuheiten',
           newsUrl: item.url,
           newsDate: item.date,

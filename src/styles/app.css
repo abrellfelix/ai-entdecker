@@ -760,6 +760,90 @@ pre {
   gap: 12px;
 }
 
+.task-top-row.clickable {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  margin: -6px -8px;
+  padding: 6px 8px;
+  transition: background-color var(--transition);
+}
+
+.task-top-row.clickable:hover {
+  background: var(--bg-surface-alt);
+}
+
+.update-practice-trigger {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  margin: -4px -6px;
+  padding: 4px 6px;
+  transition: background-color var(--transition);
+}
+
+.update-practice-trigger:hover {
+  background: var(--bg-surface);
+}
+
+.background-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.background-box-compact {
+  background: var(--bg-surface);
+}
+
+.background-toggle-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-align: left;
+  transition: background-color var(--transition);
+}
+
+.background-toggle-btn:hover {
+  background: var(--accent-soft);
+}
+
+.background-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.background-panel {
+  border-top: 1px solid var(--border-subtle);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.background-block strong {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.background-block p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
 .task-check-btn {
   width: 28px;
   height: 28px;
