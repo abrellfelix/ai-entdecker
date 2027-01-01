@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T09:00:00.000Z",
+  "lastUpdated": "2027-01-01T09:14:17.116Z",
   "sourceNote": "Kuratierte Highlights plus automatisch aufbereitete Google-AI-Neuheiten mit fertigen 10-Minuten-Übungen.",
   "rejectedUrls": [],
   "items": [
@@ -245,6 +245,198 @@
         ],
         "examplePrompt": "Sanfte, sehr ruhige Kamerafahrt nach vorn, leichtes Rascheln der Blätter im Wind, warmes goldenes Nachmittagslicht, leises Vogelzwitschern, realistische Filmoptik."
       }
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-17a126bdef",
+      "title": "60 of our biggest announcements in 2026",
+      "category": "Gemini",
+      "date": "2026-12-29",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-products-and-pla-4489be778a",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "category": "Gemini",
+      "date": "2026-12-28",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-5bc965fbf3",
+      "title": "How we got Gemini back to the frontier",
+      "category": "Gemini",
+      "date": "2026-12-22",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-9b20e67900",
+      "title": "Bringing real-time security oversight to AI agents",
+      "category": "Gemini",
+      "date": "2026-12-22",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-2311d667b1",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "category": "Wissen & Notebook",
+      "date": "2026-12-18",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-products-and-pla-839530fbda",
+      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "category": "Gemini",
+      "date": "2026-12-17",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-9536f9f14d",
+      "title": "What artists taught us about creative tools in 2026",
+      "category": "Bild & Video",
+      "date": "2026-12-17",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-company-news-out-538edcf4a3",
+      "title": "A new fund to help scientists validate AI-generated ideas",
+      "category": "Wissen & Notebook",
+      "date": "2026-12-17",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "We're launching a research activation fund to help global scientists use AI to speed up life-saving, world-changing breakthroughs.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-49d14c1f92",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "category": "Gemini",
+      "date": "2026-12-16",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-cfa097ca47",
+      "title": "A more helpful creative agent in Google Flow",
+      "category": "Wissen & Notebook",
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-a4534d5435",
+      "title": "How scientists really use AI, according to new data",
+      "category": "Wissen & Notebook",
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-77ed80f7ef",
+      "title": "3 things we learned from 60 million AI interactions",
+      "category": "Gemini",
+      "date": "2026-12-15",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-48433b39df",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "category": "Bild & Video",
+      "date": "2026-12-15",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Lyria 4, our best music model yet, brings deep musical understanding, studio-grade sound, and targeted editing to music AI.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-72acf6de75",
+      "title": "Introducing Lyria 4 in Google Flow Music",
+      "category": "Bild & Video",
+      "date": "2026-12-15",
+      "source": "Google DeepMind Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Lyria 4 launches in Google Flow Music with precise editing, audio references, stem separation, lyric translation, and more.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-d6611e3edd",
+      "title": "New updates to SynthID Detector",
+      "category": "Gemini",
+      "date": "2026-12-10",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
+    },
+    {
+      "id": "rss-blog-google-innovation-and-a-6f49eb95de",
+      "title": "Playground is expanding to more countries and languages around the world.",
+      "category": "Gemini",
+      "date": "2026-12-10",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "curated": false,
+      "aiEnriched": false,
+      "summaryDe": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+      "practiceIdeaDe": "Klicke auf „Übung & in Gemini erklären“, um diesen Beitrag auf Deutsch zusammenzufassen und direkt als 10-Minuten-Übung auszuprobieren."
     }
   ]
 }
